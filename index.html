@@ -120,7 +120,12 @@ for(const a of assets)for(const e of a.events){if(e[1]>.0001&&typeof e[5]==='num
 for(const [k,v] of Object.entries(quoteSeed))addQuote(k,v.d,v.p,v.source,v.url,v.kind);
 let externalLoaded=false,externalCount=0;
 try{
- const response=await fetch('./market-prices.json',{cache:'no-store'});
+ let response=null;
+ // GitHub Actions commits may not trigger a Pages deployment; read the market-only file directly.
+ for(const url of ['https://raw.githubusercontent.com/blackdiamondgroup/blackdiamondgroup.github.io/main/market-prices.json','./market-prices.json']){
+   try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(5000)});if(r.ok){response=r;break;}}catch(e){}
+ }
+ if(!response)response={ok:false};
  if(response.ok){const data=await response.json();
  if(data.schema===1&&data.currency==='USD'&&data.adjustment==='none'&&data.source==='Twelve Data'&&data.series&&typeof data.series==='object'){
  for(const [k,rows] of Object.entries(data.series)){if(!Array.isArray(rows)||rows.length>5000)continue;for(const row of rows){if(!Array.isArray(row)||!/^20\d\d-\d\d-\d\d$/.test(row[0])||row[0]>new Date().toISOString().slice(0,10))continue;const d=row[0].slice(2).replaceAll('-','');const p=Number(row[1]);if(keys.includes(k)&&p>0&&Number.isFinite(p)){addQuote(k,d,p,'Twelve Data · cierre sin ajustes','https://twelvedata.com/','licensed');externalCount++;}}}externalLoaded=externalCount>0;
