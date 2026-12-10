@@ -109,6 +109,14 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
  .portfolio .company-mark{width:20px;height:20px;margin-right:5px}
  .portfolio td:first-child small{padding-left:0}
 }
+/* Sortable column headings, preserving sticky behavior and responsive layout. */
+#bdg-history .hd-scroll th .hd-sort{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;width:100%;padding:2px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:inherit;text-decoration:none;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#bdg-history .hd-scroll th:first-child .hd-sort{justify-content:flex-start}
+#bdg-history .hd-scroll th .hd-sort:hover{color:#23446a}
+#bdg-history .hd-scroll th[aria-sort=ascending] .hd-sort,#bdg-history .hd-scroll th[aria-sort=descending] .hd-sort{color:#23446a;font-weight:700}
+#bdg-history .hd-sort-arrow{flex:none;font-size:13px;color:#999}
+#bdg-history th[aria-sort=ascending] .hd-sort-arrow,#bdg-history th[aria-sort=descending] .hd-sort-arrow{color:#23446a}
+@media(max-width:760px){#bdg-history .hd-scroll th .hd-sort{justify-content:flex-start;width:auto;padding:4px 0}}
 </style>
 <h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
 <span class="hd-tag">Datos documentados · reconstrucción parcial</span>
@@ -122,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <div class="hd-legend hd-note"><span><i class="hd-key"></i>Valor de mercado completo (puntos disponibles)</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total consolidada</span></div>
 <label for="bdg-h-range" class="hd-note">Explorar corte histórico (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="0" value="0" step="1">
 <p class="hd-note hd-missing" id="bdg-h-warning">Las cotizaciones históricas faltantes no se estiman ni se rellenan con ceros.</p>
-<div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th>Empresa</th><th>Acciones</th><th>Costo USD</th><th>Valor USD</th><th>Precio / fecha</th><th>No realizado</th><th>Realizado</th><th>Dividendos</th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
+<div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="name" aria-label="Ordenar por Empresa">Empresa<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="q" aria-label="Ordenar por Acciones">Acciones<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="descending"><button type="button" class="hd-sort" data-h-sort="c" aria-label="Ordenar por Costo USD">Costo USD<span class="hd-sort-arrow" aria-hidden="true">↓</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="v" aria-label="Ordenar por Valor USD">Valor USD<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="price" aria-label="Ordenar por Precio / fecha">Precio / fecha<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="unreal" aria-label="Ordenar por No realizado">No realizado<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="r" aria-label="Ordenar por Realizado">Realizado<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="div" aria-label="Ordenar por Dividendos">Dividendos<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
 <div class="hd-detail" id="bdg-h-detail"></div>
 <p class="hd-note">Costo promedio ponderado por bróker, no cálculo tributario FIFO. Resultado realizado = ventas menos costo asignado; no realizado = valor menos costo de la posición; dividendos netos por separado. No incluye gastos no incorporados en las operaciones, impuesto personal ni efecto cambiario. Trii PRDO: diferencia de US$0,45 en costo respecto de la cartola al cierre de noviembre, pendiente de conciliación. Los residuos fraccionarios no se consideran ventas del 100%. Una salida total en el gráfico exige saldo cero de esa empresa entre todos los brókeres. Las áreas representan cortes mensuales y el último corte de valoración; no cotizaciones diarias. Fintual se reconstruye por fecha de cada compra, venta y dividendo certificado; Racional y Trii conservan los cortes y operaciones disponibles. Las cantidades del último corte proceden de Fintual al 9/12/2026, Racional al 4/12/2026 y Trii al 30/11/2026. La valorización más reciente puede combinar fechas de precio distintas, señaladas por empresa; no es un cierre contable simultáneo. La ausencia de un precio no implica pérdida. No se usa Google Sheets en esta sección.</p>
 <noscript><p class="hd-note">Activa JavaScript para explorar los registros históricos.</p></noscript>
@@ -183,6 +191,7 @@ const recentDate=()=>{let d='261209';for(const m of quoteSeries.values())for(con
 const cutoffs={all:'261130',R:'261204',F:'261209',T:'261130'},starts={all:'240731',R:'240731',F:'251231',T:'261031'};
 const monthly=[];for(let y=2024,m=6;y<2027;){const d=new Date(Date.UTC(y,m+1,0));const k=d.toISOString().slice(2,10).replaceAll('-','');if(k>'261130')break;monthly.push(k);m++;if(m===12){m=0;y++;}}
 let broker='all',filter='all',selected='all',mode='cost',period=0,idx=0,dates=[],latestMode=true;
+let sortKey='c',sortDirection=-1;
 const inScope=()=>assets;
 function state(a,d){if(d<a.entry)return {q:0,c:0,r:0,div:0,v:0,buy:0,sold:0,sc:0};const p=a.events.findLast(e=>e[0]<=d);if(!p)return {q:0,c:0,r:0,div:0,v:0,buy:0,sold:0,sc:0};return {q:p[1],c:p[2],r:p[3],div:p[4],v:p[0]===d?p[5]:p[1]===0?0:null,buy:p[6],sold:p[7],sc:p[8]};}
 function isLatest(d){return latestMode&&d===recentDate()&&d>'261130';}
@@ -223,7 +232,8 @@ node('line',{x1:x(d),y1:25,x2:x(d),y2:300,stroke:'#171717','stroke-dasharray':'3
 const step=Math.max(1,Math.ceil((n-start)/7));for(let i=start;i<n;i++)if((i-start)%step===0||i===n-1&&n-start>1&&i-(start+Math.floor((i-start)/step)*step)>step/2)node('text',{x:x(dates[i]),y:325,'text-anchor':'middle','font-size':10,fill:'#626262','font-family':'Arial'},dates[i].slice(2,4)+'/'+dates[i].slice(0,2));
 get('range').min=start;get('range').max=n-1;get('range').value=idx;get('range').setAttribute('aria-valuetext',dateText(d));
 const tbody=get('rows');tbody.replaceChildren();
-for(const s of rows.sort((a,b)=>b.c-a.c||b.r-a.r)){
+updateSortHeaders();
+for(const s of rows.sort(compareRows)){
 const tr=document.createElement('tr'),td=document.createElement('td'),sw=document.createElement('span'),btn=document.createElement('button');sw.className='swatch';sw.style.background=color(s.k);btn.type='button';btn.textContent=names[s.k]||s.k;btn.setAttribute('aria-label','Ver historial de '+(names[s.k]||s.k));btn.onclick=()=>{selected=s.k;sync();draw();get('detail').scrollIntoView({block:'start',behavior:'smooth'});};td.append(sw,btn);const sub=document.createElement('small');sub.textContent=s.k+' · '+(s.q===0?'Cerrada':closed(s)?'Residual':'Activa');td.append(sub);tr.append(td);
 const u=s.v==null?null:s.v-s.c;for(const [v,cl] of [[qty.format(s.q),''],[money(s.c),''],[money(s.v),''],[s.q&&s.quote?money(s.quote.p)+'\n'+dateText(s.quote.d):'—',''],[signed(u)+(u!==null&&s.c?' ('+rate(u,s.c)+')':''),tone(u)],[signed(s.r)+(s.sc?' ('+rate(s.r,s.sc)+')':''),tone(s.r)],[money(s.div),'']]){const cell=document.createElement('td');cell.textContent=v;cell.className=cl;cell.dataset.label=['Empresa','Acciones','Costo USD','Valor USD','Precio / fecha','No realizado','Realizado','Dividendos'][tr.children.length]||'';tr.append(cell);}tbody.append(tr);}
 if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Sin movimientos en este corte.';tr.append(td);tbody.append(tr);}
@@ -249,6 +259,32 @@ function renderPurchases(detail,k,d){
  table.append(body);wrap.append(table);detail.append(wrap);
  const foot=document.createElement('p');foot.className='hd-note';foot.textContent='* Precio unitario calculado con los importes certificados. El monto corresponde a cada compra, no al valor actual de mercado ni al costo de las acciones que aún permanecen en cartera.';detail.append(foot);
 }
+function sortValue(s,k){
+ if(k==='name')return names[s.k]||s.k;
+ if(k==='price')return s.q>0&&s.quote?s.quote.p:null;
+ if(k==='unreal')return s.v==null?null:s.v-s.c;
+ return s[k];
+}
+function compareRows(a,b){
+ const x=sortValue(a,sortKey),y=sortValue(b,sortKey);
+ const missing=v=>v==null||(typeof v==='number'&&!Number.isFinite(v));
+ if(missing(x)||missing(y)){if(missing(x)&&!missing(y))return 1;if(!missing(x)&&missing(y))return -1;}
+ else {const cmp=sortKey==='name'?String(x).localeCompare(String(y),'es',{sensitivity:'base'}):x-y;if(cmp)return cmp*sortDirection;}
+ return (names[a.k]||a.k).localeCompare(names[b.k]||b.k,'es',{sensitivity:'base'})||a.k.localeCompare(b.k);
+}
+function updateSortHeaders(){
+ for(const button of root.querySelectorAll('[data-h-sort]')){
+  const active=button.dataset.hSort===sortKey;
+  button.closest('th').setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none');
+  button.querySelector('.hd-sort-arrow').textContent=active?(sortDirection===1?'↑':'↓'):'↕';
+ }
+}
+root.querySelectorAll('[data-h-sort]').forEach(button=>button.addEventListener('click',()=>{
+ const k=button.dataset.hSort;
+ if(k===sortKey)sortDirection*=-1;
+ else {sortKey=k;sortDirection=k==='name'?1:-1;}
+ draw();
+}));
 root.querySelectorAll('[data-h-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.hFilter;selected='all';root.querySelectorAll('[data-h-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));sync();draw();});
 root.querySelectorAll('[data-h-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.hMode;root.querySelectorAll('[data-h-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw();});
 get('latest').onclick=()=>{latestMode=true;get('latest').setAttribute('aria-pressed','true');get('historical').setAttribute('aria-pressed','false');resetDates();sync();draw();};get('historical').onclick=()=>{latestMode=false;get('latest').setAttribute('aria-pressed','false');get('historical').setAttribute('aria-pressed','true');resetDates();sync();draw();};get('select').onchange=e=>{selected=e.target.value;draw();};get('period').onchange=e=>{period=Number(e.target.value);draw();};get('range').oninput=e=>{idx=Number(e.target.value);draw();};
