@@ -60,7 +60,127 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <tr><td><span class="swatch" style="background:#879ebf"></span>Constellation Brands<small>STZ</small></td><td>1,81707967</td><td>0,35%</td></tr>
 <tr><td><span class="swatch" style="background:#c79776"></span>Uber Technologies<small>UBER</small></td><td>4,13146383</td><td>0,34%</td></tr>
 <tr><td><span class="swatch" style="background:#78938b"></span>The Ensign Group<small>ENSG</small></td><td>1,12874764</td><td>0,29%</td></tr>
-<tr><td><span class="swatch" style="background:#a7a4c5"></span>Vanguard Total International Stock ETF<small>VXUS</small></td><td>0,663323516</td><td>0,07%</td></tr></tbody><tfoot><tr><td colspan="2">Total</td><td>100%</td></tr></tfoot></table><span id="sync-status" hidden></span></section><footer>Black Diamond Group<br><a href="mailto:blackdiamondgroup123@gmail.com">blackdiamondgroup123@gmail.com</a></footer>
+<tr><td><span class="swatch" style="background:#a7a4c5"></span>Vanguard Total International Stock ETF<small>VXUS</small></td><td>0,663323516</td><td>0,07%</td></tr></tbody><tfoot><tr><td colspan="2">Total</td><td>100%</td></tr></tfoot></table><span id="sync-status" hidden></span></section>
+<!-- Independent historical demonstration -->
+<section id="bdg-history" aria-labelledby="bdg-history-title">
+<style>
+#bdg-history{border-top:1px solid var(--line)}
+#bdg-history .hd-note{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+#bdg-history .hd-demo{display:inline-block;border:1px solid #b5b5b5;padding:4px 8px;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+#bdg-history .hd-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#bdg-history button,#bdg-history select{font:13px/1.4 Arial,sans-serif;background:#fff;color:#333;border:1px solid #ccc;border-radius:4px;padding:7px 10px;cursor:pointer;max-width:100%}
+#bdg-history button[aria-pressed=true]{background:#263b52;color:#fff;border-color:#263b52}
+#bdg-history button:focus-visible,#bdg-history select:focus-visible,#bdg-history input:focus-visible{outline:2px solid #23446a;outline-offset:2px}
+#bdg-history .hd-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+#bdg-history .hd-kpis div{border-top:1px solid var(--line);padding:9px 0}
+#bdg-history .hd-kpis strong{display:block;font:normal clamp(15px,3.6vw,26px)/1.3 Georgia,serif;overflow-wrap:anywhere}
+#bdg-history .hd-svg{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
+#bdg-history .hd-legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:10px 0}
+#bdg-history .hd-key{display:inline-block;width:18px;border-top:2px solid #171717;margin-right:5px;vertical-align:middle}
+#bdg-history .hd-cost{border-top:2px dashed #777}
+#bdg-history .hd-exit{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:#a64f46;margin-right:6px}
+#bdg-history input[type=range]{width:100%;accent-color:#263b52}
+#bdg-history .hd-scroll{overflow-x:auto;margin:12px 0}
+#bdg-history .hd-scroll table{min-width:630px}
+#bdg-history .hd-scroll button{background:none;border:0;padding:0;color:#23446a;text-decoration:underline}
+#bdg-history .hd-pos{color:#287453}#bdg-history .hd-neg{color:#a4463e}
+#bdg-history .hd-detail{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+#bdg-history .hd-detail h3{font:normal 19px Georgia,serif;margin:0 0 10px}
+#bdg-history .hd-detail dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font:13px/1.5 Arial,sans-serif}
+#bdg-history .hd-detail dt{color:var(--muted)}#bdg-history .hd-detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){#bdg-history .hd-kpis{gap:6px}}
+</style>
+<h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
+<span class="hd-demo">Prototipo · datos ficticios</span>
+<p class="hd-note">Demostración con precios y operaciones simulados. No representa el patrimonio ni los resultados reales de Black Diamond Group. Independiente de la cartera actual.</p>
+<div class="hd-controls" role="group" aria-label="Filtrar posiciones"><button type="button" data-h-filter="all" aria-pressed="true">Todas</button><button type="button" data-h-filter="open" aria-pressed="false">Activas</button><button type="button" data-h-filter="closed" aria-pressed="false">Vendidas</button><select id="bdg-h-select" aria-label="Empresa"></select></div>
+<div class="hd-controls" role="group" aria-label="Período"><button type="button" data-h-period="12" aria-pressed="true">Todo</button><button type="button" data-h-period="6" aria-pressed="false">6M</button><button type="button" data-h-period="3" aria-pressed="false">3M</button></div>
+<p class="hd-note" id="bdg-h-date" aria-live="polite"></p>
+<div class="hd-kpis"><div><span class="hd-note">Valor de mercado</span><strong id="bdg-h-value">—</strong></div><div><span class="hd-note">No realizado</span><strong id="bdg-h-unreal">—</strong></div><div><span class="hd-note">Realizado</span><strong id="bdg-h-real">—</strong></div></div>
+<svg id="bdg-h-svg" class="hd-svg" viewBox="0 0 720 350" role="img" aria-label="Evolución simulada del valor y costo de las inversiones"></svg>
+<div class="hd-legend hd-note"><span><i class="hd-key"></i>Valor de mercado</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total</span></div>
+<label for="bdg-h-range" class="hd-note">Explorar fecha (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="11" value="11" step="1">
+<div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th>Empresa</th><th>Acciones</th><th>Costo vigente</th><th>Valor USD</th><th>No realizado</th><th>Realizado</th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
+<div class="hd-detail" id="bdg-h-detail"></div>
+<p class="hd-note">Ejemplo en USD, con costo promedio ponderado. No incluye dividendos, comisiones, impuestos ni efecto cambiario. Los filtros de activas y vendidas corresponden al último corte simulado.</p>
+<noscript><p class="hd-note">Activa JavaScript para explorar la demostración.</p></noscript>
+<script>
+(function(){
+const root=document.getElementById('bdg-history'),get=id=>document.getElementById('bdg-h-'+id);
+const dates=['2026-01-31','2026-02-28','2026-03-31','2026-04-30','2026-05-31','2026-06-30','2026-07-31','2026-08-31','2026-09-30','2026-10-31','2026-11-30','2026-12-09'];
+// All prices, quantities, dates and trades are fictional.
+const raw=[
+['BRK.B','Berkshire Hathaway','#263b52',[450,462,448,470,480,465,488,500,492,510,520,530],[[0,5,450],[5,3,465],[9,2,510]]],
+['ADBE','Adobe','#7e9eb1',[270,260,250,240,225,215,230,220,250,238,225,240],[[1,5,260],[4,6,225],[6,4,230]]],
+['UNH','UnitedHealth','#b48a53',[310,300,320,345,335,350,365,380,375,395,400,410],[[0,3,310],[2,4,320],[7,2,380]]],
+['CRM','Salesforce','#577864',[245,240,230,220,210,205,200,190,205,215,220,225],[[2,8,230],[7,4,190]]],
+['GOOGL','Alphabet','#8b9a75',[180,185,195,200,210,225,230,240,250,260,270,280],[[0,4,180],[6,2,230],[9,-1,260]]],
+['SFM','Sprouts Farmers Market','#a66c68',[80,72,75,84,90,88,85,83,87,88,89,90],[[1,12,72],[4,-12,90]]],
+['CROX','Crocs','#7b739c',[105,110,115,113,120,117,115,118,110,140,150,148],[[8,7,110],[10,-7,150]]],
+['VRSN','Verisign','#527e8e',[215,218,225,222,217,220,230,238,242,245,250,255],[[3,4,222],[9,-4,245]]]
+];
+const assets=raw.map(([ticker,name,color,prices,trades])=>{
+ let q=0,cost=0,real=0,bought=0,sold=0,soldCost=0,entry=null,exit=null;
+ const states=dates.map((date,i)=>{let exited=false;
+ for(const [j,delta,p] of trades.filter(t=>t[0]===i)){
+ if(delta>0){if(q===0)entry=date;q+=delta;cost+=delta*p;bought+=delta*p;}
+ else{const basis=(-delta)*cost/q;cost-=basis;q+=delta;sold+=(-delta)*p;soldCost+=basis;real+=(-delta)*p-basis;if(Math.abs(q)<1e-9){q=0;cost=0;exit=date;exited=true;}}
+ }
+ return {q,cost,real,bought,sold,soldCost,entry,exit,exited,price:prices[i],value:q*prices[i],unreal:q*prices[i]-cost};
+ });return {ticker,name,color,states,open:states[11].q>0};
+});
+const num=new Intl.NumberFormat('es-CL',{maximumFractionDigits:2}),dt=new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const dateText=d=>dt.format(new Date(d+'T12:00:00Z')),money=v=>'US$ '+num.format(v),signed=v=>(v>0?'+':'')+money(v),rate=(v,b)=>b>0?(v>0?'+':'')+num.format(100*v/b)+'%':'—',tone=v=>v>0?'hd-pos':v<0?'hd-neg':'';
+let filter='all',selected='all',period=12,idx=11;
+const options=()=>assets.filter(a=>filter==='all'||(filter==='open'?a.open:!a.open));
+const visible=()=>options().filter(a=>selected==='all'||a.ticker===selected);
+function syncSelect(){get('select').replaceChildren(new Option('Todas las empresas','all'),...options().map(a=>new Option(a.name+' ('+a.ticker+')',a.ticker)));get('select').value=selected;}
+function draw(){
+ const list=visible(),start=12-period,ns='http://www.w3.org/2000/svg',svg=get('svg'),s=list.map(a=>a.states[idx]);
+ const sums=dates.map((_,i)=>list.reduce((n,a)=>n+a.states[i].value,0)),costs=dates.map((_,i)=>list.reduce((n,a)=>n+a.states[i].cost,0));
+ const hi=Math.max(1000,...sums.slice(start),...costs.slice(start)),unit=10**Math.floor(Math.log10(hi)),max=Math.ceil(hi/unit*2)*unit/2;
+ const x=i=>64+(i-start)*638/(11-start),y=v=>300-v/max*265;
+ const node=(tag,attrs,txt)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(txt!=null)el.textContent=txt;svg.append(el);return el;};
+ svg.replaceChildren();
+ for(let j=0;j<=4;j++){const v=max*j/4;node('line',{x1:64,y1:y(v),x2:702,y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});node('text',{x:56,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#626262','font-family':'Arial'},v>=1000?'$'+num.format(v/1000)+'k':'$'+num.format(v));}
+ let base=dates.map(()=>0);const exits=[];
+ for(const a of list){
+ const upper=base.map((v,i)=>v+a.states[i].value),pts=upper.slice(start).map((v,j)=>x(j+start)+','+y(v)).concat(base.slice(start).map((v,j)=>x(j+start)+','+y(v)).reverse());
+ const polygon=node('polygon',{points:pts.join(' '),fill:a.color,'fill-opacity':'.83',stroke:a.color,'stroke-width':'.6'});const title=document.createElementNS(ns,'title');title.textContent=a.name;polygon.append(title);
+ for(let i=start;i<12;i++)if(a.states[i].exited)exits.push({a,i,v:base[i]});base=upper;
+ }
+ const line=(data,color,dash)=>node('polyline',{points:data.slice(start).map((v,j)=>x(j+start)+','+y(v)).join(' '),fill:'none',stroke:color,'stroke-width':2.2,'stroke-linejoin':'round','stroke-dasharray':dash||''});
+ line(costs,'#777','6 5');line(sums,'#171717');
+ for(const e of exits){node('path',{d:'M'+x(e.i)+' '+(y(e.v)-5)+' l5 5 -5 5 -5 -5 Z',fill:'#a64f46',stroke:'#fff','stroke-width':1});node('text',{x:x(e.i),y:y(e.v)-10,'text-anchor':'middle','font-size':10,fill:'#a64f46','font-family':'Arial'},e.a.ticker);}
+ node('line',{x1:x(idx),y1:25,x2:x(idx),y2:300,stroke:'#171717','stroke-dasharray':'3 3',opacity:'.6'});node('circle',{cx:x(idx),cy:y(sums[idx]),r:4.5,fill:'#171717',stroke:'#fff','stroke-width':1.5});
+ for(let i=start;i<12;i++)if(period<=6||i===start||i===11||(i-start)%2===0)node('text',{x:x(i),y:325,'text-anchor':'middle','font-size':11,fill:'#626262','font-family':'Arial'},new Intl.DateTimeFormat('es-CL',{month:'short',timeZone:'UTC'}).format(new Date(dates[i]+'T12:00:00Z')));
+ get('date').textContent='Corte simulado: '+dateText(dates[idx]);
+ const aggregate=key=>s.reduce((n,p)=>n+p[key],0);
+ get('value').textContent=money(aggregate('value'));for(const [id,key] of [['unreal','unreal'],['real','real']]){const el=get(id),v=aggregate(key);el.textContent=signed(v);el.className=tone(v);}
+ get('range').min=start;get('range').value=idx;get('range').setAttribute('aria-valuetext',dateText(dates[idx]));
+ const rows=get('rows');rows.replaceChildren();
+ for(const a of [...list].sort((a,b)=>b.states[idx].value-a.states[idx].value)){
+ const st=a.states[idx];if(!st.bought)continue;
+ const tr=document.createElement('tr'),td=document.createElement('td'),sw=document.createElement('span'),btn=document.createElement('button');sw.className='swatch';sw.style.background=a.color;btn.type='button';btn.textContent=a.ticker;btn.setAttribute('aria-label','Ver '+a.name);btn.onclick=()=>{selected=a.ticker;syncSelect();draw();};td.append(sw,btn);const sub=document.createElement('small');sub.textContent=st.q>0?'Activa':'Cerrada';td.append(sub);tr.append(td);
+ for(const [val,cl] of [[String(st.q),''],[money(st.cost),''],[money(st.value),''],[signed(st.unreal)+(st.cost?' ('+rate(st.unreal,st.cost)+')':''),tone(st.unreal)],[signed(st.real)+(st.soldCost?' ('+rate(st.real,st.soldCost)+')':''),tone(st.real)]]){const cell=document.createElement('td');cell.textContent=val;cell.className=cl;tr.append(cell);}rows.append(tr);
+ }
+ if(!rows.children.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Sin operaciones en este corte.';tr.append(td);rows.append(tr);}
+ const detail=get('detail');detail.replaceChildren();
+ if(selected==='all'){const p=document.createElement('p');p.className='hd-note';p.textContent='Selecciona una empresa para ver su costo promedio, precio, entradas y salidas, y resultado histórico.';detail.append(p);return;}
+ const a=list[0];if(!a)return;const st=a.states[idx],h=document.createElement('h3');h.textContent=a.name+' · '+a.ticker;detail.append(h);const dl=document.createElement('dl');
+ for(const [k,v] of [['Estado',st.q>0?'Activa':st.bought?'Cerrada':'Sin posición'],['Entrada del último ciclo',st.entry?dateText(st.entry):'—'],['Última salida total',st.exit?dateText(st.exit):'—'],['Acciones',String(st.q)],['Precio simulado',money(st.price)],['Costo promedio por acción',st.q?money(st.cost/st.q):'—'],['Costo vigente',money(st.cost)],['Valor de mercado',money(st.value)],['Compras acumuladas',money(st.bought)],['Ventas acumuladas',money(st.sold)],['Ganancia no realizada',signed(st.unreal)+' / '+rate(st.unreal,st.cost)],['Ganancia realizada',signed(st.real)+' / '+rate(st.real,st.soldCost)],['Resultado total de compraventa',signed(st.real+st.unreal)]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}detail.append(dl);
+}
+root.querySelectorAll('[data-h-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.hFilter;selected='all';root.querySelectorAll('[data-h-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));syncSelect();draw();}));
+root.querySelectorAll('[data-h-period]').forEach(b=>b.addEventListener('click',()=>{period=Number(b.dataset.hPeriod);idx=Math.max(idx,12-period);root.querySelectorAll('[data-h-period]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw();}));
+get('select').addEventListener('change',e=>{selected=e.target.value;draw();});get('range').addEventListener('input',e=>{idx=Number(e.target.value);draw();});
+function seek(e){const b=get('svg').getBoundingClientRect(),pos=(e.clientX-b.left)*720/b.width,next=Math.max(12-period,Math.min(11,Math.round(12-period+(pos-64)/638*(period-1))));if(next!==idx){idx=next;draw();}}
+get('svg').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')seek(e);});get('svg').addEventListener('click',seek);
+syncSelect();draw();
+})();
+</script>
+</section>
+<!-- End independent historical demonstration -->
+<footer>Black Diamond Group<br><a href="mailto:blackdiamondgroup123@gmail.com">blackdiamondgroup123@gmail.com</a></footer>
 </main>
 <script>
 (function(){
