@@ -1,0 +1,32 @@
+name: Refresh licensed market prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 11 * * 1-6'
+permissions:
+  contents: write
+concurrency:
+  group: market-price-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: ${{ vars.MARKET_DATA_PUBLIC_DISPLAY_AUTHORIZED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retrieve authorized daily closes
+        env:
+          MARKET_DATA_PUBLIC_DISPLAY_AUTHORIZED: ${{ vars.MARKET_DATA_PUBLIC_DISPLAY_AUTHORIZED }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: python3 scripts/update_market_prices.py
+      - name: Publish only the market price file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-prices.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh authorized US market closes"
+          git pull --rebase origin main
+          git push origin HEAD:main
