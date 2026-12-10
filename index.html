@@ -117,18 +117,20 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 #bdg-history .hd-sort-arrow{flex:none;font-size:13px;color:#999}
 #bdg-history th[aria-sort=ascending] .hd-sort-arrow,#bdg-history th[aria-sort=descending] .hd-sort-arrow{color:#23446a}
 @media(max-width:760px){#bdg-history .hd-scroll th .hd-sort{justify-content:flex-start;width:auto;padding:4px 0}}
+#bdg-history [hidden]{display:none!important}
+#bdg-history #bdg-h-benchmark-info{margin:8px 0 14px;line-height:1.6}
 </style>
 <h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
 <span class="hd-tag">Datos documentados · reconstrucción parcial</span>
 <p class="hd-note">Acciones y ETF internacionales en USD. Racional Stocks: julio de 2024 a noviembre de 2026 (operaciones hasta el 4 de diciembre); Fintual: diciembre de 2025 a 9 de diciembre de 2026; Trii: octubre a noviembre de 2026. Las acciones del mismo ticker se suman entre brókeres. El historial comparable termina el 30 de noviembre de 2026. El último corte incorpora las cantidades documentadas más recientes de cada bróker y precios con fecha y fuente identificadas. No presupone que no hubo movimientos posteriores. No incluye todavía efectivo, fondos mutuos, inversiones chilenas ni facturas.</p>
 <div class="hd-controls"><span class="hd-note">Consolidado por empresa · todos los brókeres</span><select id="bdg-h-select" aria-label="Empresa"></select></div>
 <div class="hd-controls" role="group" aria-label="Filtrar posiciones"><button type="button" data-h-filter="all" aria-pressed="true">Todas</button><button type="button" data-h-filter="open" aria-pressed="false">Activas</button><button type="button" data-h-filter="closed" aria-pressed="false">Cerradas / residuales</button></div>
-<div class="hd-controls" role="group" aria-label="Corte de valoración"><button type="button" id="bdg-h-latest" aria-pressed="true">Última valoración disponible</button><button type="button" id="bdg-h-historical" aria-pressed="false">Historial comparable</button></div><p class="hd-note" id="bdg-h-price-status"></p><div class="hd-controls" role="group" aria-label="Mostrar gráfico"><button type="button" data-h-mode="cost" aria-pressed="true">Costo invertido</button><button type="button" data-h-mode="market" aria-pressed="false">Valor de mercado</button><select id="bdg-h-period" aria-label="Período"><option value="0">Todo el historial</option><option value="12">12 meses</option><option value="6">6 meses</option><option value="3">3 meses</option></select></div>
+<div class="hd-controls" role="group" aria-label="Corte de valoración"><button type="button" id="bdg-h-latest" aria-pressed="true">Última valoración disponible</button><button type="button" id="bdg-h-historical" aria-pressed="false">Historial comparable</button></div><p class="hd-note" id="bdg-h-price-status"></p><div class="hd-controls" role="group" aria-label="Mostrar gráfico"><button type="button" data-h-mode="cost" aria-pressed="true">Costo invertido</button><button type="button" data-h-mode="market" aria-pressed="false">Valor de mercado</button><button type="button" data-h-mode="benchmark" aria-pressed="false">Rentabilidad vs. S&P 500</button><select id="bdg-h-period" aria-label="Período"><option value="0">Todo el historial</option><option value="12">12 meses</option><option value="6">6 meses</option><option value="3">3 meses</option></select></div>
 <p class="hd-note" id="bdg-h-date" aria-live="polite">Cargando registros históricos…</p>
 <div class="hd-kpis"><div><span class="hd-note">Costo vigente</span><strong id="bdg-h-cost">—</strong></div><div><span class="hd-note">Valor de mercado</span><strong id="bdg-h-value">—</strong><small id="bdg-h-coverage"></small></div><div><span class="hd-note">Resultado no realizado</span><strong id="bdg-h-unreal">—</strong></div><div><span class="hd-note">Resultado realizado</span><strong id="bdg-h-real">—</strong></div><div><span class="hd-note">Dividendos netos registrados</span><strong id="bdg-h-div">—</strong></div><div><span class="hd-note">Resultado total</span><strong id="bdg-h-total">—</strong></div></div>
 <svg id="bdg-h-svg" class="hd-svg" viewBox="0 0 720 350" role="img" aria-label="Evolución histórica documentada del costo y valor de posiciones"></svg>
-<div class="hd-legend hd-note"><span><i class="hd-key"></i>Valor de mercado completo (puntos disponibles)</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total consolidada</span></div>
-<label for="bdg-h-range" class="hd-note">Explorar corte histórico (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="0" value="0" step="1">
+<div class="hd-legend hd-note" id="bdg-h-standard-legend"><span><i class="hd-key"></i>Valor de mercado completo (puntos disponibles)</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total consolidada</span></div>
+<div class="hd-legend hd-note" id="bdg-h-benchmark-legend" hidden><span><i class="hd-key"></i>Cartera internacional · rentabilidad estimada</span><span><i class="hd-key" style="border-color:#2563a6;border-top-style:dashed"></i>S&P 500 (SPY, dividendos reinvertidos)</span></div><p id="bdg-h-benchmark-info" class="hd-note" hidden></p><label for="bdg-h-range" class="hd-note">Explorar corte histórico (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="0" value="0" step="1">
 <p class="hd-note hd-missing" id="bdg-h-warning">Las cotizaciones históricas faltantes no se estiman ni se rellenan con ceros.</p>
 <div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="name" aria-label="Ordenar por Empresa">Empresa<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="q" aria-label="Ordenar por Acciones">Acciones<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="descending"><button type="button" class="hd-sort" data-h-sort="c" aria-label="Ordenar por Costo USD">Costo USD<span class="hd-sort-arrow" aria-hidden="true">↓</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="v" aria-label="Ordenar por Valor USD">Valor USD<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="price" aria-label="Ordenar por Precio / fecha">Precio / fecha<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="unreal" aria-label="Ordenar por No realizado">No realizado<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="r" aria-label="Ordenar por Realizado">Realizado<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="div" aria-label="Ordenar por Dividendos">Dividendos<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
 <div class="hd-detail" id="bdg-h-detail"></div>
@@ -192,6 +194,10 @@ const cutoffs={all:'261130',R:'261204',F:'261209',T:'261130'},starts={all:'24073
 const monthly=[];for(let y=2024,m=6;y<2027;){const d=new Date(Date.UTC(y,m+1,0));const k=d.toISOString().slice(2,10).replaceAll('-','');if(k>'261130')break;monthly.push(k);m++;if(m===12){m=0;y++;}}
 let broker='all',filter='all',selected='all',mode='cost',period=0,idx=0,dates=[],latestMode=true;
 let sortKey='c',sortDirection=-1;
+// SPY monthly adjusted close in USD, July 2024–November 2026; Digrin, retrieved 2026-12-10.
+const spyAdjusted=[536.74,549.28,560.82,555.81,588.96,574.79,590.22,582.73,550.26,545.49,579.77,609.57,623.6,636.4,659.07,674.78,676.1,676.64,686.61,680.67,647.06,715.04,752.67,744.92,745.18,765.15,762.63,755.72,733.83];
+if(monthly.length!==spyAdjusted.length)throw Error('Benchmark date mismatch');
+const benchmarkPrices=new Map(monthly.map((d,i)=>[d,spyAdjusted[i]]));
 const inScope=()=>assets;
 function state(a,d){if(d<a.entry)return {q:0,c:0,r:0,div:0,v:0,buy:0,sold:0,sc:0};const p=a.events.findLast(e=>e[0]<=d);if(!p)return {q:0,c:0,r:0,div:0,v:0,buy:0,sold:0,sc:0};return {q:p[1],c:p[2],r:p[3],div:p[4],v:p[0]===d?p[5]:p[1]===0?0:null,buy:p[6],sold:p[7],sc:p[8]};}
 function isLatest(d){return latestMode&&d===recentDate()&&d>'261130';}
@@ -215,6 +221,10 @@ const total=f=>rows.reduce((n,s)=>n+s[f],0),known=rows.filter(s=>s.v!==null),mis
 get('date').textContent=(isLatest(d)?'Última valoración disponible · precios hasta ':'Corte histórico: ')+dateText(d)+' · Consolidado';get('cost').textContent=money(cost);get('value').textContent=money(val);get('coverage').textContent=missing.length?'Parcial conocido: '+money(part):'';
 for(const [id,v] of [['unreal',unreal],['real',real],['div',div],['total',unreal===null?null:real+unreal+div]]){const el=get(id);el.textContent=signed(v);el.className=tone(v);}
 get('warning').textContent=missing.length?missing.length+' posiciones sin valoración verificable: '+missing.map(s=>s.k+(s.mismatch?' (cantidad no conciliada)':'')).join(', ')+'. El valor total y la ganancia no realizada se omiten.':isLatest(d)?'Valoración disponible para las posiciones seleccionadas. Cantidades: último documento por bróker; precios y fechas en cada fila. No es una cotización en tiempo real.':'Valoración disponible al corte para las posiciones seleccionadas. Solo precios del corte o último cierre bursátil disponible en serie autorizada.';
+get('standard-legend').hidden=mode==='benchmark';
+get('benchmark-legend').hidden=mode!=='benchmark';
+get('benchmark-info').hidden=mode!=='benchmark';
+if(mode==='benchmark'){drawBenchmark(start,d);}else{
 const series=dates.map(date=>list.map(k=>combine(k,date))),cs=series.map(ss=>ss.reduce((a,s)=>a+s.c,0)),vs=series.map(ss=>ss.some(s=>s.v===null)?null:ss.reduce((a,s)=>a+s.v,0));
 const hi=Math.max(100,...cs.slice(start),...vs.slice(start).filter(v=>v!==null)),unit=10**Math.floor(Math.log10(hi)),max=Math.ceil(hi/unit*2)*unit/2;
 const ns='http://www.w3.org/2000/svg',svg=get('svg'),first=time(dates[start]),last=time(dates[n-1]),x=date=>64+(time(date)-first)/Math.max(1,last-first)*638,y=v=>300-v/max*265;
@@ -230,6 +240,7 @@ const exitMap=new Map();for(const k of list){const candidates=[...new Set(inScop
 for(const [e,ks] of exitMap){const ex=x(e);const mark=node('path',{d:'M'+ex+' 292 l4 4 -4 4 -4 -4 Z',fill:'#a64f46',stroke:'#fff','stroke-width':'.7'});const title=document.createElementNS(ns,'title');title.textContent=dateText(e)+' · '+[...new Set(ks)].join(', ');mark.append(title);if(selected!=='all')node('text',{x:ex,y:287,'text-anchor':'middle','font-size':9,fill:'#a64f46'},ks[0]);}
 node('line',{x1:x(d),y1:25,x2:x(d),y2:300,stroke:'#171717','stroke-dasharray':'3 3',opacity:'.6'});
 const step=Math.max(1,Math.ceil((n-start)/7));for(let i=start;i<n;i++)if((i-start)%step===0||i===n-1&&n-start>1&&i-(start+Math.floor((i-start)/step)*step)>step/2)node('text',{x:x(dates[i]),y:325,'text-anchor':'middle','font-size':10,fill:'#626262','font-family':'Arial'},dates[i].slice(2,4)+'/'+dates[i].slice(0,2));
+}
 get('range').min=start;get('range').max=n-1;get('range').value=idx;get('range').setAttribute('aria-valuetext',dateText(d));
 const tbody=get('rows');tbody.replaceChildren();
 updateSortHeaders();
@@ -259,6 +270,54 @@ function renderPurchases(detail,k,d){
  table.append(body);wrap.append(table);detail.append(wrap);
  const foot=document.createElement('p');foot.className='hd-note';foot.textContent='* Precio unitario calculado con los importes certificados. El monto corresponde a cada compra, no al valor actual de mercado ni al costo de las acciones que aún permanecen en cartera.';detail.append(foot);
 }
+// Monthly Modified Dietz approximation for the equity-only sleeve:
+ // purchases add capital, sales and net dividends remove it; midpoint timing for all net flows.
+ // Internal rotations net out. No claim of exact TWR or whole-wealth performance.
+function dietzMonth(a,b){
+ if(a.v==null||b.v==null||a.v<=0)return null;
+ const cf=(b.buy-a.buy)-(b.sold-a.sold)-(b.div-a.div);
+ const denom=a.v+0.5*cf;
+ if(denom<=0)return null;
+ const r=(b.v-a.v-cf)/denom;
+ return Number.isFinite(r)&&r>-1?r:null;
+}
+function sleeveAt(d){
+ const ss=keys.map(k=>combine(k,d));
+ return {v:ss.some(s=>s.v===null)?null:ss.reduce((a,s)=>a+s.v,0),buy:ss.reduce((a,s)=>a+s.buy,0),sold:ss.reduce((a,s)=>a+s.sold,0),div:ss.reduce((a,s)=>a+s.div,0)};
+}
+function drawBenchmark(start,selectedDate){
+ const svg=get('svg'),ns='http://www.w3.org/2000/svg';
+ const all=dates.filter(d=>benchmarkPrices.has(d)),shown=all.filter(d=>d>=dates[start]);
+ const snapshots=shown.map(sleeveAt),portfolio=[],market=[];
+ let factor=1,valid=snapshots.length>0&&snapshots[0].v>0;
+ for(let i=0;i<shown.length;i++){
+  if(i>0&&valid){const r=dietzMonth(snapshots[i-1],snapshots[i]);if(r===null)valid=false;else factor*=1+r;}
+  portfolio.push(valid?100*(factor-1):null);
+  market.push(100*(benchmarkPrices.get(shown[i])/benchmarkPrices.get(shown[0])-1));
+ }
+ const vals=[0,...portfolio.filter(Number.isFinite),...market.filter(Number.isFinite)];
+ const lo=Math.min(...vals),hi=Math.max(...vals),step=Math.max(5,Math.ceil((hi-lo)/4/5)*5);
+ const min=Math.floor(lo/step)*step,max=Math.max(min+step,Math.ceil(hi/step)*step);
+ const first=time(dates[start]),last=time(dates.at(-1)),x=d=>64+(time(d)-first)/Math.max(1,last-first)*638,y=v=>300-(v-min)/(max-min)*265;
+ const node=(tag,attrs,txt)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt!=null)el.textContent=txt;svg.append(el);return el;};
+ svg.replaceChildren();
+ for(let v=min;v<=max;v+=step){
+  node('line',{x1:64,y1:y(v),x2:702,y2:y(v),stroke:v===0?'#aaa':'#dedede','stroke-dasharray':v===0?'':'3 4'});
+  node('text',{x:56,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#626262'},num.format(v)+'%');
+ }
+ for(const [values,c,dash] of [[portfolio,'#171717',''],[market,'#2563a6','6 4']]){
+  let run=[];const flush=()=>{if(run.length>1)node('polyline',{points:run.map(i=>x(shown[i])+','+y(values[i])).join(' '),fill:'none',stroke:c,'stroke-width':2.2,'stroke-dasharray':dash});run=[];};
+  for(let i=0;i<shown.length;i++){if(values[i]===null){flush();continue;}run.push(i);const dot=node('circle',{cx:x(shown[i]),cy:y(values[i]),r:2.4,fill:c});const tt=document.createElementNS(ns,'title');tt.textContent=dateText(shown[i])+' · '+num.format(values[i])+'%';dot.append(tt);}flush();
+ }
+ const stride=Math.max(1,Math.ceil(shown.length/7));shown.forEach((d,i)=>{if(i%stride===0||i===shown.length-1&&i%stride>stride/2)node('text',{x:x(d),y:325,'text-anchor':'middle','font-size':10,fill:'#626262'},d.slice(2,4)+'/'+d.slice(0,2));});
+ node('line',{x1:x(selectedDate),y1:25,x2:x(selectedDate),y2:300,stroke:'#171717','stroke-dasharray':'3 3',opacity:'.5'});
+ const i=shown.indexOf(selectedDate),info=get('benchmark-info');
+ const signedPct=v=>v===null||!Number.isFinite(v)?'—':(v>0?'+':'')+num.format(v)+'%';
+ const p=i>=0?portfolio[i]:null,m=i>=0?market[i]:null;
+ const result=p!=null&&m!=null?'Cartera '+signedPct(p)+' · SPY '+signedPct(m)+' · Diferencia '+(p-m>0?'+':'')+num.format(p-m)+' puntos porcentuales. ':'Sin comparación válida para este corte. ';
+ info.textContent=result+'Base 0% en el primer cierre del período visible. Cartera completa de acciones y ETF internacionales en USD, independiente de los filtros. Estimación mensual Modified Dietz (flujos a mitad de mes), encadenada; dividendos netos registrados. SPY usa cierres ajustados con reinversión de dividendos antes de impuestos personales. Excluye efectivo, facturas, fondos mutuos y acciones chilenas. Comparación provisional, no TWR exacta. ';
+ const a=document.createElement('a');a.href='https://www.digrin.com/stocks/detail/SPY/price';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Fuente histórica SPY';info.append(a);
+}
 function sortValue(s,k){
  if(k==='name')return names[s.k]||s.k;
  if(k==='price')return s.q>0&&s.quote?s.quote.p:null;
@@ -286,8 +345,13 @@ root.querySelectorAll('[data-h-sort]').forEach(button=>button.addEventListener('
  draw();
 }));
 root.querySelectorAll('[data-h-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.hFilter;selected='all';root.querySelectorAll('[data-h-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));sync();draw();});
-root.querySelectorAll('[data-h-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.hMode;root.querySelectorAll('[data-h-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw();});
-get('latest').onclick=()=>{latestMode=true;get('latest').setAttribute('aria-pressed','true');get('historical').setAttribute('aria-pressed','false');resetDates();sync();draw();};get('historical').onclick=()=>{latestMode=false;get('latest').setAttribute('aria-pressed','false');get('historical').setAttribute('aria-pressed','true');resetDates();sync();draw();};get('select').onchange=e=>{selected=e.target.value;draw();};get('period').onchange=e=>{period=Number(e.target.value);draw();};get('range').oninput=e=>{idx=Number(e.target.value);draw();};
+function setChartMode(m){mode=m;root.querySelectorAll('[data-h-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.hMode===mode)));}
+root.querySelectorAll('[data-h-mode]').forEach(b=>b.onclick=()=>{
+ setChartMode(b.dataset.hMode);
+ if(mode==='benchmark'){latestMode=false;get('latest').setAttribute('aria-pressed','false');get('historical').setAttribute('aria-pressed','true');filter='all';selected='all';root.querySelectorAll('[data-h-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.hFilter==='all')));resetDates();sync();}
+ draw();
+});
+get('latest').onclick=()=>{if(mode==='benchmark')setChartMode('cost');latestMode=true;get('latest').setAttribute('aria-pressed','true');get('historical').setAttribute('aria-pressed','false');resetDates();sync();draw();};get('historical').onclick=()=>{latestMode=false;get('latest').setAttribute('aria-pressed','false');get('historical').setAttribute('aria-pressed','true');resetDates();sync();draw();};get('select').onchange=e=>{selected=e.target.value;draw();};get('period').onchange=e=>{period=Number(e.target.value);draw();};get('range').oninput=e=>{idx=Number(e.target.value);draw();};
 function seek(e){const b=get('svg').getBoundingClientRect(),start=period?Math.max(0,dates.length-period):0,px=Math.max(0,Math.min(1,((e.clientX-b.left)*720/b.width-64)/638)),t=time(dates[start])+px*(time(dates.at(-1))-time(dates[start]));let j=start;for(let i=start;i<dates.length;i++)if(Math.abs(time(dates[i])-t)<Math.abs(time(dates[j])-t))j=i;if(j!==idx){idx=j;draw();}}
 get('svg').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')seek(e);});get('svg').addEventListener('click',seek);
 get('price-status').textContent=externalLoaded?'Serie externa autorizada disponible · '+externalCount+' precios registrados.':'Precios de cartolas, certificados y cierres de mercado consultados. 130 cierres de mercado registrados (Stock Analysis, Yahoo Finance y Digrin); serie diaria automática todavía no activada.';
