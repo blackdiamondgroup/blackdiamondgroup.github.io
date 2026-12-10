@@ -119,8 +119,23 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 @media(max-width:760px){#bdg-history .hd-scroll th .hd-sort{justify-content:flex-start;width:auto;padding:4px 0}}
 #bdg-history [hidden]{display:none!important}
 #bdg-history #bdg-h-benchmark-info{margin:8px 0 14px;line-height:1.6}
+
+/* Independent Cumplo view; amounts in CLP, never blended into USD equity series. */
+#bdg-history .hd-asset-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#bdg-history .hd-invoice-chart{width:100%;height:auto;display:block;max-height:480px;touch-action:pan-y;cursor:crosshair}
+#bdg-history .hd-invoice-table th,#bdg-history .hd-invoice-table td{font-variant-numeric:tabular-nums}
+#bdg-history .hd-invoice-note{font-size:12px;line-height:1.65;color:var(--muted)}
+#bdg-history .hd-invoice-table{margin-top:14px}
+#bdg-history #bdg-cu-range{margin:8px 0}
+#bdg-history .hd-invoice-table td:first-child{font-weight:500}
+@media(max-width:760px){#bdg-history .hd-invoice-table td:first-child{font-size:12px}}
 </style>
 <h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
+<div class="hd-asset-tabs" role="group" aria-label="Tipo de inversión">
+<button type="button" id="bdg-view-equity" aria-pressed="true" aria-controls="bdg-equity-panel">Acciones y ETF · USD</button>
+<button type="button" id="bdg-view-invoice" aria-pressed="false" aria-controls="bdg-invoice-panel">Facturas Cumplo · CLP</button>
+</div>
+<div id="bdg-equity-panel">
 <span class="hd-tag">Datos documentados · reconstrucción parcial</span>
 <p class="hd-note">Acciones y ETF internacionales en USD. Racional Stocks: julio de 2024 a noviembre de 2026 (operaciones hasta el 4 de diciembre); Fintual: diciembre de 2025 a 9 de diciembre de 2026; Trii: octubre a noviembre de 2026. Las acciones del mismo ticker se suman entre brókeres. El historial comparable termina el 30 de noviembre de 2026. El último corte incorpora las cantidades documentadas más recientes de cada bróker y precios con fecha y fuente identificadas. No presupone que no hubo movimientos posteriores. No incluye todavía efectivo, fondos mutuos, inversiones chilenas ni facturas.</p>
 <div class="hd-controls"><span class="hd-note">Consolidado por empresa · todos los brókeres</span><select id="bdg-h-select" aria-label="Empresa"></select></div>
@@ -136,6 +151,31 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <div class="hd-detail" id="bdg-h-detail"></div>
 <p class="hd-note">Costo promedio ponderado por bróker, no cálculo tributario FIFO. Resultado realizado = ventas menos costo asignado; no realizado = valor menos costo de la posición; dividendos netos por separado. No incluye gastos no incorporados en las operaciones, impuesto personal ni efecto cambiario. Trii PRDO: diferencia de US$0,45 en costo respecto de la cartola al cierre de noviembre, pendiente de conciliación. Los residuos fraccionarios no se consideran ventas del 100%. Una salida total en el gráfico exige saldo cero de esa empresa entre todos los brókeres. Las áreas representan cortes mensuales y el último corte de valoración; no cotizaciones diarias. Fintual se reconstruye por fecha de cada compra, venta y dividendo certificado; Racional y Trii conservan los cortes y operaciones disponibles. Las cantidades del último corte proceden de Fintual al 9/12/2026, Racional al 4/12/2026 y Trii al 30/11/2026. La valorización más reciente puede combinar fechas de precio distintas, señaladas por empresa; no es un cierre contable simultáneo. La ausencia de un precio no implica pérdida. No se usa Google Sheets en esta sección.</p>
 <noscript><p class="hd-note">Activa JavaScript para explorar los registros históricos.</p></noscript>
+</div>
+<div id="bdg-invoice-panel" hidden>
+<span class="hd-tag">Cumplo · cobros documentados · CLP</span>
+<p class="hd-note">Excedente acumulado de operaciones en las que los pagos registrados recuperan al menos el capital financiado documentado. No se confunde el capital devuelto ni los depósitos de sueldo con ganancias. El estado formal de liquidación de cada factura no figura en las cartolas.</p>
+<div class="hd-controls" role="group" aria-label="Gráfico de facturas">
+<button type="button" data-cu-mode="profit" aria-pressed="true">Excedente acumulado</button>
+<button type="button" data-cu-mode="monthly" aria-pressed="false">Excedente por mes</button>
+<select id="bdg-cu-period" aria-label="Período de facturas"><option value="0">Todo el historial</option><option value="12">12 meses</option><option value="6">6 meses</option></select>
+</div>
+<p id="bdg-cu-date" class="hd-note" aria-live="polite"></p>
+<div class="hd-kpis">
+<div><span class="hd-note">Excedente documentado acumulado</span><strong id="bdg-cu-profit" class="hd-pos">—</strong></div>
+<div><span class="hd-note">Capital documentado recuperado</span><strong id="bdg-cu-principal">—</strong></div>
+<div><span class="hd-note">Cobros de operaciones recuperadas</span><strong id="bdg-cu-paid">—</strong></div>
+<div><span class="hd-note">Operaciones con capital recuperado</span><strong id="bdg-cu-count">—</strong></div>
+<div><span class="hd-note">Excedente / capital rotado</span><strong id="bdg-cu-rate">—</strong><small>Razón simple acumulada, no anualizada</small></div>
+<div><span class="hd-note">Excedente registrado en el mes</span><strong id="bdg-cu-month">—</strong></div>
+</div>
+<svg id="bdg-cu-svg" class="hd-invoice-chart" viewBox="0 0 720 320" role="img" aria-label="Excedente documentado de facturas Cumplo en pesos chilenos"></svg>
+<div class="hd-legend hd-note"><span><i class="hd-key" style="border-color:#287453"></i>Excedente de cobros sobre capital documentado</span><span><i class="hd-key hd-cost"></i>Período sin cartolas: no estimado</span></div>
+<label for="bdg-cu-range" class="hd-note">Explorar corte histórico de facturas</label><input id="bdg-cu-range" type="range" min="0" max="23" step="1" value="23">
+<p class="hd-note hd-missing" id="bdg-cu-warning"></p>
+<div class="hd-scroll hd-invoice-table"><table aria-label="Excedente mensual documentado de facturas"><thead><tr><th scope="col">Período</th><th scope="col">Excedente del mes</th><th scope="col">Excedente acumulado</th><th scope="col">Operaciones recuperadas acumuladas</th></tr></thead><tbody id="bdg-cu-rows"></tbody></table></div>
+<p class="hd-invoice-note">Fuentes: 20 cartolas Cumplo (enero de 2025 a octubre de 2026, excepto junio y julio de 2026) y CSV de movimientos hasta el 1 de diciembre de 2026. Se deduplicaron los movimientos de septiembre/octubre por operación, importe y naturaleza, prefiriendo la fecha de cartola. Se excluyeron los cobros sin financiamiento inicial identificado y las operaciones cuyos cobros conocidos todavía no recuperan todo el capital documentado. Al último corte: 31 de 45 operaciones con capital documentado recuperado, 12 sin recuperación completa demostrada y 2 sin desembolso inicial disponible. Los meses de junio y julio de 2026 no se interpolan; los acumulados posteriores son parciales según los documentos disponibles. No es una certificación de intereses, cierre contractual, rentabilidad anualizada ni rendimiento del patrimonio total. No incluye impuestos ni cargos fuera de los movimientos documentados. Solo se publican agregados; no los identificadores de las facturas ni sus documentos privados.</p>
+</div>
 <script>
 (async function(){
 const root=document.getElementById('bdg-history'),get=id=>document.getElementById('bdg-h-'+id);
@@ -398,7 +438,56 @@ resetDates();sync();draw();
 }catch(err){get('date').textContent='No se pudo cargar el historial en este navegador.';get('warning').textContent='El gráfico original no se ve afectado.';}
 })();
 </script>
-</section>
+
+<script>
+(function(){
+ const root=document.getElementById('bdg-history'),equity=document.getElementById('bdg-equity-panel'),invoice=document.getElementById('bdg-invoice-panel'),be=document.getElementById('bdg-view-equity'),bi=document.getElementById('bdg-view-invoice');
+ const data=[["250131",0,0,0,0],["250228",0,0,0,0],["250331",0,0,0,0],["250430",0,0,0,0],["250531",0,0,0,0],["250630",0,0,0,0],["250731",14022,3005998,3020020,1],["250831",14022,3005998,3020020,1],["250930",68721,6015051,6083772,2],["251031",448483,19689353,20137836,6],["251130",608988,29848706,30457694,9],["251231",793478,40769799,41563277,11],["260131",842940,44976488,45819428,13],["260228",874674,50457240,51331914,16],["260331",1221843,65953985,67175828,22],["260430",1397123,70294441,71691564,24],["260531",1651326,78294447,79945773,28],["260630",null,null,null,null],["260731",null,null,null,null],["260831",1651326,78294447,79945773,28],["260930",1651326,78294447,79945773,28],["261031",1852821,87299714,89152535,30],["261130",1852821,87299714,89152535,30],["261201",2017208,91659992,93677200,31]];
+ const $=id=>document.getElementById('bdg-cu-'+id);
+ const clp=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}),num=new Intl.NumberFormat('es-CL',{maximumFractionDigits:2});
+ const date=d=>new Date(Date.UTC(2000+Number(d.slice(0,2)),Number(d.slice(2,4))-1,Number(d.slice(4,6))));
+ const fmt=new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),monthFmt=new Intl.DateTimeFormat('es-CL',{month:'short',year:'numeric',timeZone:'UTC'});
+ const money=v=>v==null?'—':clp.format(v);
+ const increments=data.map((r,i)=>r[1]===null||i>0&&data[i-1][1]===null?null:r[1]-(i?data[i-1][1]:0));
+ let mode='profit',period=0,idx=data.length-1;
+ function switchView(showInvoices){equity.hidden=showInvoices;invoice.hidden=!showInvoices;be.setAttribute('aria-pressed',String(!showInvoices));bi.setAttribute('aria-pressed',String(showInvoices));if(showInvoices)draw();}
+ be.addEventListener('click',()=>switchView(false));bi.addEventListener('click',()=>switchView(true));
+ root.querySelectorAll('[data-cu-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.cuMode;root.querySelectorAll('[data-cu-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();}));
+ $('period').addEventListener('change',()=>{period=Number($('period').value);draw();});
+ $('range').addEventListener('input',()=>{idx=Number($('range').value);draw();});
+ function draw(){
+  const start=period?Math.max(0,data.length-period):0;idx=Math.max(start,Math.min(idx,data.length-1));
+  const [d,profit,principal,paid,count]=data[idx];
+  $('date').textContent='Corte documentado: '+fmt.format(date(d))+(d==='261201'?' · diciembre parcial':'');
+  $('profit').textContent=money(profit);$('principal').textContent=money(principal);$('paid').textContent=money(paid);$('count').textContent=count==null?'—':String(count);$('rate').textContent=principal>0?num.format(100*profit/principal)+'%':'—';$('month').textContent=money(increments[idx]);
+  $('warning').textContent=profit===null?'No hay cartola disponible para este mes. No se puede calcular el excedente al corte.':d>='260801'?'Acumulado documentado parcial: faltan junio y julio de 2026. No equivale a la ganancia definitiva de todas las facturas.':'Excedente basado en operaciones con capital documentado recuperado; no confirma el cierre contractual.';
+  $('range').min=start;$('range').max=data.length-1;$('range').value=idx;$('range').setAttribute('aria-valuetext',fmt.format(date(d)));
+  const svg=$('svg'),ns='http://www.w3.org/2000/svg',shown=data.slice(start),vals=shown.map((r,i)=>mode==='profit'?r[1]:increments[i+start]);
+  svg.replaceChildren();
+  const first=+date(shown[0][0]),last=+date(shown.at(-1)[0]),x=i=>74+(+date(shown[i][0])-first)/Math.max(1,last-first)*628;
+  const upper=Math.max(1,...vals.filter(v=>v!==null));const step=Math.max(10000,Math.ceil(upper/4/10000)*10000),max=4*step,y=v=>266-v/max*232;
+  function node(tag,attrs,txt){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!=null)el.textContent=txt;svg.append(el);return el;}
+  for(let j=0;j<=4;j++){const v=j*step;node('line',{x1:74,x2:702,y1:y(v),y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});node('text',{x:66,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#626262'},v>=1000000?'$'+num.format(v/1000000)+' M':v>=1000?'$'+num.format(v/1000)+' mil':money(v));}
+  const gapIndices=shown.map((r,i)=>r[1]===null?i:-1).filter(i=>i>=0);
+  if(gapIndices.length){const l=x(gapIndices[0])-8,r=x(gapIndices.at(-1))+8;node('rect',{x:Math.max(74,l),y:34,width:Math.max(0,Math.min(702,r)-Math.max(74,l)),height:232,fill:'#999',opacity:'.12'});node('text',{x:(Math.max(74,l)+Math.min(702,r))/2,y:22,'text-anchor':'middle','font-size':9,fill:'#777'},'Sin cartolas');}
+  if(mode==='profit'){
+   let lastKnown=null;
+   vals.forEach((v,i)=>{if(v===null)return;if(lastKnown!==null){const [pi,pv]=lastKnown;node('line',{x1:x(pi),y1:y(pv),x2:x(i),y2:y(v),stroke:'#287453','stroke-width':2.3,'stroke-dasharray':i-pi>1?'5 5':'none'});}lastKnown=[i,v];const c=node('circle',{cx:x(i),cy:y(v),r:i+start===idx?4.5:2.8,fill:'#287453'});const t=document.createElementNS(ns,'title');t.textContent=fmt.format(date(shown[i][0]))+' · '+money(v);c.append(t);});
+  }else{
+   const spacing=Math.min(24,590/Math.max(1,shown.length));vals.forEach((v,i)=>{if(v===null)return;const b=node('rect',{x:x(i)-spacing/2,y:y(v),width:spacing,height:Math.max(0,y(0)-y(v)),fill:'#287453',opacity:i+start===idx?1:.72});const t=document.createElementNS(ns,'title');t.textContent=fmt.format(date(shown[i][0]))+' · '+money(v);b.append(t);});
+  }
+  node('line',{x1:x(idx-start),x2:x(idx-start),y1:34,y2:266,stroke:'#333','stroke-dasharray':'3 3','opacity':.55});
+  const stride=Math.max(1,Math.ceil(shown.length/7));shown.forEach((r,i)=>{if(i%stride===0||i===shown.length-1&&i%stride>stride/2)node('text',{x:x(i),y:291,'text-anchor':'middle','font-size':10,fill:'#626262'},r[0]==='261201'?'1 dic.':r[0].slice(2,4)+'/'+r[0].slice(0,2));});
+  const tbody=$('rows');tbody.replaceChildren();
+  for(let i=data.length-1;i>=start;i--){const r=data[i],tr=document.createElement('tr'),values=[r[0]==='261201'?'1 dic. 2026 (parcial)':monthFmt.format(date(r[0])),money(increments[i]),money(r[1]),r[4]===null?'—':String(r[4])];
+   for(let j=0;j<values.length;j++){const td=document.createElement('td');td.textContent=values[j];td.dataset.label=['Período','Excedente del mes','Excedente acumulado','Operaciones recuperadas acumuladas'][j];if(j===0&&r[1]===null)td.textContent+=' · sin cartola';tr.append(td);}
+   if(i===idx)tr.style.background='#f3f6f5';tbody.append(tr);
+  }
+ }
+ $('svg').addEventListener('click',e=>{const b=$('svg').getBoundingClientRect(),p=Math.max(0,Math.min(1,((e.clientX-b.left)*720/b.width-74)/628)),start=period?Math.max(0,data.length-period):0,a=+date(data[start][0]),z=+date(data.at(-1)[0]),t=a+p*(z-a);let nearest=start;for(let i=start;i<data.length;i++)if(Math.abs(+date(data[i][0])-t)<Math.abs(+date(data[nearest][0])-t))nearest=i;idx=nearest;draw();});
+ draw();
+})();
+</script></section>
 <!-- End independent historical demonstration -->
 
 <footer>Black Diamond Group<br><a href="mailto:blackdiamondgroup123@gmail.com">blackdiamondgroup123@gmail.com</a></footer>
