@@ -44,7 +44,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <path class="slice" tabindex="0" role="button" aria-label="Uber Technologies · 0,34%" data-label="Uber Technologies · 0,34%" fill="#c79776" d="M 150 150 L 143.60632 5.14103 A 145 145 0 0 1 146.70008 5.03755 Z"></path>
 <path class="slice" tabindex="0" role="button" aria-label="The Ensign Group · 0,29%" data-label="The Ensign Group · 0,29%" fill="#78938b" d="M 150 150 L 146.70008 5.03755 A 145 145 0 0 1 149.34866 5.00146 Z"></path>
 <path class="slice" tabindex="0" role="button" aria-label="Vanguard Total International Stock ETF · 0,07%" data-label="Vanguard Total International Stock ETF · 0,07%" fill="#a7a4c5" d="M 150 150 L 149.34866 5.00146 A 145 145 0 0 1 150.00000 5.00000 Z"></path></svg><div class="chart-tip" id="chart-tip" role="tooltip" hidden></div></div><table><thead><tr><th scope="col">Inversión</th><th scope="col">Acciones / monto (CLP)</th><th scope="col">Peso</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#b8c8d5"></span>Efectivo</td><td>$24.192.000<small>Dato de respaldo · 9 dic. 2026</small></td><td>31,58%</td></tr>
-<tr><td><span class="swatch" style="background:#505050"></span>Facturas</td><td>$20.119.191<small>Dato de respaldo · 9 dic. 2026</small></td><td>26,26%</td></tr>
+<tr><td><span class="swatch" style="background:#505050"></span><button type="button" class="invoice-jump" title="Ver detalle de facturas">Facturas</button></td><td>$20.119.191<small>Dato de respaldo · 9 dic. 2026</small></td><td>26,26%</td></tr>
 <tr><td><span class="swatch" style="background:#263b52"></span>Berkshire Hathaway<small>BRK.B</small></td><td>11,190495415</td><td>8,54%</td></tr>
 <tr><td><span class="swatch" style="background:#7e9eb1"></span>Adobe<small>ADBE</small></td><td>30,3843065</td><td>8,45%</td></tr>
 <tr><td><span class="swatch" style="background:#b48a53"></span>UnitedHealth Group<small>UNH</small></td><td>11,076073402</td><td>5,32%</td></tr>
@@ -121,6 +121,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 #bdg-history #bdg-h-benchmark-info{margin:8px 0 14px;line-height:1.6}
 
 /* Independent Cumplo view; amounts in CLP, never blended into USD equity series. */
+.portfolio .invoice-jump{font:inherit;color:#23446a;text-decoration:underline;background:transparent;border:0;padding:0;cursor:pointer}
 #bdg-history .hd-asset-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 #bdg-history .hd-invoice-chart{width:100%;height:auto;display:block;max-height:480px;touch-action:pan-y;cursor:crosshair}
 #bdg-history .hd-invoice-table th,#bdg-history .hd-invoice-table td{font-variant-numeric:tabular-nums}
@@ -133,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
 <div class="hd-asset-tabs" role="group" aria-label="Tipo de inversión">
 <button type="button" id="bdg-view-equity" aria-pressed="true" aria-controls="bdg-equity-panel">Acciones y ETF · USD</button>
-<button type="button" id="bdg-view-invoice" aria-pressed="false" aria-controls="bdg-invoice-panel">Facturas Cumplo · CLP</button>
+<button type="button" id="bdg-view-invoice" aria-pressed="false" aria-controls="bdg-invoice-panel">Facturas Cumplo · CLP</button><button type="button" id="bdg-view-combined" aria-pressed="false" aria-controls="bdg-combined-panel">Acciones + facturas vs. S&P 500 · CLP</button>
 </div>
 <div id="bdg-equity-panel">
 <span class="hd-tag">Datos documentados · reconstrucción parcial</span>
@@ -154,10 +155,20 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 </div>
 <div id="bdg-invoice-panel" hidden>
 <div class="hd-controls" role="group" aria-label="Fuente de rentabilidad Cumplo">
-<button type="button" id="bdg-cu-certified-tab" aria-pressed="true" aria-controls="bdg-cu-certified">Rentas certificadas 2025</button>
+<button type="button" id="bdg-cu-operations-tab" aria-pressed="true" aria-controls="bdg-cu-operations">Detalle por operación</button><button type="button" id="bdg-cu-certified-tab" aria-pressed="false" aria-controls="bdg-cu-certified">Rentas certificadas 2025</button>
 <button type="button" id="bdg-cu-estimated-tab" aria-pressed="false" aria-controls="bdg-cu-estimated">Reconstrucción de cobros 2025–2026</button>
 </div>
-<div id="bdg-cu-certified">
+<div id="bdg-cu-operations">
+<p class="hd-note">Selecciona una operación para ver exclusivamente su financiamiento y sus cobros, con fechas reales de los documentos. Los nombres de las operaciones son correlativos anónimos (no son IDs de Cumplo). Los pagos incluyen capital e intereses; la diferencia solo es un excedente documentado cuando los cobros cubren el desembolso.</p>
+<div class="hd-controls"><select id="bdg-op-select" aria-label="Seleccionar operación Cumplo"><option value="all">Todas las operaciones</option></select><button type="button" id="bdg-op-all">Ver todas</button></div>
+<div class="hd-kpis"><div><span class="hd-note">Financiamiento documentado</span><strong id="bdg-op-fund">—</strong></div><div><span class="hd-note">Cobros documentados</span><strong id="bdg-op-paid">—</strong></div><div><span class="hd-note">Excedente recuperado documentado</span><strong id="bdg-op-gain">—</strong></div></div>
+<svg id="bdg-op-svg" class="hd-invoice-chart" viewBox="0 0 720 320" role="img" aria-label="Financiamientos y pagos acumulados de facturas"></svg>
+<div class="hd-legend hd-note"><span><i class="hd-key" style="border-color:#777"></i>Capital financiado acumulado</span><span><i class="hd-key" style="border-color:#287453"></i>Cobros acumulados (capital + intereses)</span></div>
+<p id="bdg-op-warning" class="hd-note hd-missing"></p>
+<div class="hd-scroll"><table aria-label="Operaciones Cumplo"><thead id="bdg-op-head"></thead><tbody id="bdg-op-rows"></tbody></table></div>
+<p class="hd-note">Cobertura: enero 2025 a 1 diciembre 2026; faltan junio y julio 2026. Las operaciones pueden haber comenzado o terminado fuera de las fechas documentadas. No se publica el ID de oportunidad, RUT ni documentos privados.</p>
+</div>
+<div id="bdg-cu-certified" hidden>
 <span class="hd-tag">Cumplo · Declaración 2025 · CLP</span>
 <p class="hd-note">Rentas nominales efectivamente recibidas durante el año calendario 2025, según la declaración emitida por Cumplo. Los desembolsos y el capital devuelto no son ganancias.</p>
 <div class="hd-kpis">
@@ -200,6 +211,18 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <div class="hd-scroll hd-invoice-table"><table aria-label="Excedente mensual documentado de facturas"><thead><tr><th scope="col">Período</th><th scope="col">Excedente del mes</th><th scope="col">Excedente acumulado</th><th scope="col">Operaciones recuperadas acumuladas</th></tr></thead><tbody id="bdg-cu-rows"></tbody></table></div>
 <p class="hd-invoice-note">Fuentes: 20 cartolas Cumplo (enero de 2025 a octubre de 2026, excepto junio y julio de 2026) y CSV de movimientos hasta el 1 de diciembre de 2026. Se deduplicaron los movimientos de septiembre/octubre por operación, importe y naturaleza, prefiriendo la fecha de cartola. Se excluyeron los cobros sin financiamiento inicial identificado y las operaciones cuyos cobros conocidos todavía no recuperan todo el capital documentado. Al último corte: 31 de 45 operaciones con capital documentado recuperado, 12 sin recuperación completa demostrada y 2 sin desembolso inicial disponible. Los meses de junio y julio de 2026 no se interpolan; los acumulados posteriores son parciales según los documentos disponibles. No es una certificación de intereses, cierre contractual, rentabilidad anualizada ni rendimiento del patrimonio total. No incluye impuestos ni cargos fuera de los movimientos documentados. Solo se publican agregados; no los identificadores de las facturas ni sus documentos privados.</p>
 </div>
+</div>
+<div id="bdg-combined-panel" hidden>
+<span class="hd-tag">Comparación conjunta parcial · CLP</span>
+<h3>Acciones internacionales + facturas Cumplo vs. S&P 500</h3>
+<p class="hd-note">Estimación mensual desde el 31 de mayo hasta el 31 de diciembre de 2025 (base 0%). La cartera combinada y SPY se miden en CLP; se excluyen los aportes como ganancia. Se usan los mismos cierres mensuales para ambas curvas.</p>
+<div class="hd-kpis"><div><span class="hd-note">Acciones + facturas</span><strong id="bdg-combined-return">—</strong></div><div><span class="hd-note">SPY con dividendos · CLP</span><strong id="bdg-combined-spy">—</strong></div><div><span class="hd-note">Diferencia (pp)</span><strong id="bdg-combined-delta">—</strong></div></div>
+<svg id="bdg-combined-svg" class="hd-invoice-chart" viewBox="0 0 720 320" role="img" aria-label="Rentabilidad estimada de acciones y facturas frente a SPY en pesos"></svg>
+<div class="hd-legend hd-note"><span><i class="hd-key"></i>Acciones + facturas · estimación</span><span><i class="hd-key" style="border-color:#2563a6;border-top-style:dashed"></i>SPY ajustado por dividendos · CLP</span></div>
+<p id="bdg-combined-date" class="hd-note"></p>
+<div class="hd-scroll"><table aria-label="Comparación conjunta 2025"><thead><tr><th scope="col">Corte</th><th scope="col">Acciones CLP</th><th scope="col">Facturas a costo neto estimado</th><th scope="col">Rentabilidad combinada</th><th scope="col">SPY CLP</th></tr></thead><tbody id="bdg-combined-rows"></tbody></table></div>
+<p class="hd-note hd-missing"><strong>No representa todo el patrimonio ni la rentabilidad actual.</strong> Excluye efectivo, fondos mutuos y acciones chilenas. No se extiende a 2026: faltan el desglose capital/interés y las cartolas de junio/julio. La TWR del patrimonio total requiere balances históricos y aportes/retiros externos reconciliados. No se extrapolan datos faltantes.</p>
+<p class="hd-note">Método: Modified Dietz mensual encadenado, flujos a mitad de mes. Se supone que inversión neta y capital recibido de la declaración Cumplo corresponden a flujos del mes, con saldo inicial cero de facturas al 31 de mayo de 2025. Saldo de facturas estimado al costo neto (inversiones menos capital recibido), sin valoración de riesgo de crédito ni intereses devengados. Intereses y mayor valor tokens se cuentan como rentas distribuidas. Acciones: valorizaciones mensuales y movimientos documentados de la cartera existente; flujos USD convertidos con el dólar observado promedio mensual; saldos y SPY al último dólar observado de cada mes. No es una TWR diaria auditada. Fuentes: declaración Cumplo 2025; <a href="https://www.sii.cl/valores_y_fechas/dolar/dolar2025.htm" target="_blank" rel="noopener noreferrer">SII / Banco Central, dólar observado 2025</a>; <a href="https://www.digrin.com/stocks/detail/SPY/price" target="_blank" rel="noopener noreferrer">Digrin, SPY ajustado</a>.</p>
 </div>
 <script>
 (async function(){
@@ -475,7 +498,7 @@ resetDates();sync();draw();
  const money=v=>v==null?'—':clp.format(v);
  const increments=data.map((r,i)=>r[1]===null||i>0&&data[i-1][1]===null?null:r[1]-(i?data[i-1][1]:0));
  let mode='profit',period=0,idx=data.length-1;
- function switchView(showInvoices){equity.hidden=showInvoices;invoice.hidden=!showInvoices;be.setAttribute('aria-pressed',String(!showInvoices));bi.setAttribute('aria-pressed',String(showInvoices));if(showInvoices)draw();}
+ function switchView(showInvoices){equity.hidden=showInvoices;invoice.hidden=!showInvoices;document.getElementById('bdg-combined-panel').hidden=true;document.getElementById('bdg-view-combined').setAttribute('aria-pressed','false');be.setAttribute('aria-pressed',String(!showInvoices));bi.setAttribute('aria-pressed',String(showInvoices));if(showInvoices)draw();}
  be.addEventListener('click',()=>switchView(false));bi.addEventListener('click',()=>switchView(true));
  root.querySelectorAll('[data-cu-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.cuMode;root.querySelectorAll('[data-cu-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();}));
  $('period').addEventListener('change',()=>{period=Number($('period').value);draw();});
@@ -521,7 +544,7 @@ resetDates();sync();draw();
  const money=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
  const fmt=v=>money.format(v),ns='http://www.w3.org/2000/svg';
  let mode='accumulated',idx=rows.length-1;
- function switchTab(cert){a.hidden=!cert;b.hidden=cert;ta.setAttribute('aria-pressed',String(cert));tb.setAttribute('aria-pressed',String(!cert));}
+ function switchTab(cert){a.hidden=!cert;b.hidden=cert;document.getElementById('bdg-cu-operations').hidden=true;document.getElementById('bdg-cu-operations-tab').setAttribute('aria-pressed','false');ta.setAttribute('aria-pressed',String(cert));tb.setAttribute('aria-pressed',String(!cert));}
  ta.onclick=()=>switchTab(true);tb.onclick=()=>switchTab(false);
  a.querySelectorAll('[data-cu-cert-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.cuCertMode;a.querySelectorAll('[data-cu-cert-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw();}));
  function draw(){
@@ -536,6 +559,48 @@ resetDates();sync();draw();
   info.textContent=months[idx]+' 2025 · '+(mode==='accumulated'?'Acumulado: ':'Mes: ')+'intereses '+fmt(vals[idx][0])+' · total '+fmt(vals[idx][1]);
  }
  svg.addEventListener('click',e=>{const rect=svg.getBoundingClientRect();idx=Math.max(0,Math.min(6,Math.round(((e.clientX-rect.left)*720/rect.width-78)/610*6)));draw();});draw();
+})();
+</script>
+
+<script>
+(function(){
+ const ops=[{"name":"Operación 01","events":[["250624",-2018159],["251013",2086435]]},{"name":"Operación 02","events":[["250624",-1010158],["250801",259626],["250825",256320],["250930",258366],["251030",257729]]},{"name":"Operación 03","events":[["250626",-3005998],["250707",3020020]]},{"name":"Operación 04","events":[["250713",-4622146]]},{"name":"Operación 05","events":[["250716",-8622093]]},{"name":"Operación 06","events":[["250721",-8621847],["251030",6522008],["251030",32332],["251030",2307574]]},{"name":"Operación 07","events":[["250725",-3009053],["250930",172925],["250930",2890827]]},{"name":"Operación 08","events":[["250827",-4999999],["251212",4919953],["251212",238289]]},{"name":"Operación 09","events":[["250911",-2024138],["251010",2073674]]},{"name":"Operación 10","events":[["250911",-1030196],["260115",969029],["260115",95218]]},{"name":"Operación 11","events":[["250930",-3065895],["251126",3087751],["251126",32241]]},{"name":"Operación 12","events":[["251003",-5018743],["251113",5086617]]},{"name":"Operación 13","events":[["251011",-2074715],["251111",2113249]]},{"name":"Operación 14","events":[["251031",-513501]]},{"name":"Operación 15","events":[["251113",-5049980],["251217",1297805],["260119",1294540],["260217",1291503],["260317",1288510]]},{"name":"Operación 16","events":[["251113",-5921094],["251202",5244232],["251209",702026],["251209",1083]]},{"name":"Operación 17","events":[["251115",-2833209],["260424",2805823],["260424",169553]]},{"name":"Operación 18","events":[["251202",-5244203],["260313",5390324]]},{"name":"Operación 19","events":[["251210",-703117],["260327",719801]]},{"name":"Operación 20","events":[["260110",-2019992],["260212",518817],["260312",517686],["260413",516384],["260512",515139]]},{"name":"Operación 21","events":[["260110",-1980005],["260520",1894798],["260520",159142]]},{"name":"Operación 22","events":[["260116",-3150000],["260202",3166033]]},{"name":"Operación 23","events":[["260116",-2000002],["260520",1880578],["260520",190986]]},{"name":"Operación 24","events":[["260116",-1507497],["260327",1491151],["260327",42751]]},{"name":"Operación 25","events":[["260116",-1493000],["260206",1499202]]},{"name":"Operación 26","events":[["260117",-837752],["260218",847251]]},{"name":"Operación 27","events":[["260117",-3176493],["260126",3191904]]},{"name":"Operación 28","events":[["260124",-1294546],["260227",228847],["260313",223313],["260413",223259],["260513",224212]]},{"name":"Operación 29","events":[["260128",-2000000],["260305",519504],["260330",517716],["260519",522147]]},{"name":"Operación 30","events":[["260205",-1507247],["260406",1540360]]},{"name":"Operación 31","events":[["260205",-1492746],["260310",1510038]]},{"name":"Operación 32","events":[["260206",-2000007],["260519",2060679]]},{"name":"Operación 33","events":[["260209",-1499202],["260311",1517491]]},{"name":"Operación 34","events":[["260210",-1863369],["260313",324562],["260413",323456],["260511",322734],["260814",320833]]},{"name":"Operación 35","events":[["260420",-5199999],["260828",1354588],["260928",1351055]]},{"name":"Operación 36","events":[["260501",-1905267],["260804",682393],["260904",680663],["261005",678872]]},{"name":"Operación 37","events":[["260817",3577852]]},{"name":"Operación 38","events":[["260823",-5109999],["260928",1330285],["261026",1327377],["261130",1324139]]},{"name":"Operación 39","events":[["260831",1218009],["260908",1197113],["261030",1213199],["261106",1188814]]},{"name":"Operación 40","events":[["260912",-7100000],["261009",7164834]]},{"name":"Operación 41","events":[["260917",-2011829],["260917",-1005914],["260917",-621800],["261016",935381],["261118",939082]]},{"name":"Operación 42","events":[["260917",-3359476],["260918",-1000802],["261201",4524665]]},{"name":"Operación 43","events":[["261009",-5078872],["261111",1324406]]},{"name":"Operación 44","events":[["261011",-6865508],["261117",1780026]]},{"name":"Operación 45","events":[["261124",-5000000]]}],combined=[["250531",0,0,1073260.5289,0],["250630",1.3630546837156032,4.957140585968789,1140732.5618,7950378],["250731",2.632995251222603,12.230075590012568,1290455.7773000002,17612938],["250831",2.777309715316423,13.293600151734285,1294110.9227999998,22299728],["250930",3.505309488178243,16.57262849413503,1383599.2436000002,25131699],["251031",6.002682466763942,16.784857528818577,1971077.3034,19356761],["251130",7.402560277823178,15.591341450969498,3483448.0654,21513811],["251231",8.702123426543817,13.44753323453487,4857012.372322995,15319175]];
+ const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+ const money=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}),pct=new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2}),m=v=>v==null?'—':money.format(v),p=v=>(v>0?'+':'')+pct.format(v)+'%',dt=d=>d.slice(4)+'/'+d.slice(2,4)+'/20'+d.slice(0,2);
+ const sums=o=>o.events.reduce((a,[d,v])=>[a[0]+Math.max(0,-v),a[1]+Math.max(0,v)],[0,0]);
+ const gain=(f,c)=>f>0&&c>=f?c-f:null;
+ const select=$('bdg-op-select');
+ ops.forEach((o,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=o.name+' · '+dt(o.events[0][0]);select.append(opt);});
+ function table(head,body,labels,rows,buttons){head.replaceChildren();body.replaceChildren();const h=document.createElement('tr');labels.forEach(t=>{const th=document.createElement('th');th.scope='col';th.textContent=t;h.append(th)});head.append(h);
+ rows.forEach((r,i)=>{const tr=document.createElement('tr');r.forEach((v,j)=>{const td=document.createElement('td');td.dataset.label=labels[j];if(j===0&&buttons){const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{select.value=String(i);drawOps();$('bdg-op-select').scrollIntoView({block:'center',behavior:'smooth'});};td.append(b);}else td.textContent=v;tr.append(td);});body.append(tr);});}
+ function chart(svg,rows,cols,fmt,labels,zero){
+  svg.replaceChildren();const yvals=rows.flatMap(r=>r.slice(1,3)).filter(Number.isFinite),lo=Math.min(0,...yvals),hi=Math.max(1,...yvals),step=zero?Math.max(1,Math.ceil((hi-lo)/4)):Math.max(1000,Math.ceil((hi-lo)/4000)*1000),min=Math.floor(lo/step)*step,max=Math.max(min+step,Math.ceil(hi/step)*step),x=i=>84+i*608/Math.max(1,rows.length-1),y=v=>266-(v-min)/(max-min)*232;
+  function n(tag,attrs,txt){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(txt!=null)el.textContent=txt;svg.append(el);return el;}
+  for(let v=min;v<=max;v+=step){n('line',{x1:84,x2:692,y1:y(v),y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});n('text',{x:78,y:y(v)+4,'text-anchor':'end','font-size':10,fill:'#626262'},fmt(v));}
+  for(let j=1;j<=2;j++){if(rows.length>1)n('polyline',{points:rows.map((r,i)=>x(i)+','+y(r[j])).join(' '),fill:'none',stroke:cols[j-1],'stroke-width':2.4,'stroke-dasharray':j===2&&zero?'6 4':'none'});rows.forEach((r,i)=>{const dot=n('circle',{cx:x(i),cy:y(r[j]),r:2.8,fill:cols[j-1]});const t=document.createElementNS(ns,'title');t.textContent=dt(r[0])+' · '+labels[j-1]+': '+fmt(r[j]);dot.append(t);});}
+  const stride=Math.max(1,Math.ceil(rows.length/7));rows.forEach((r,i)=>{if(i%stride===0||i===rows.length-1)n('text',{x:x(i),y:291,'text-anchor':'middle','font-size':10,fill:'#626262'},r[0].slice(2,4)+'/'+r[0].slice(0,2));});
+ }
+ function drawOps(){
+  const all=select.value==='all',chosen=all?ops:[ops[Number(select.value)]],events=chosen.flatMap(o=>o.events).sort((a,b)=>a[0].localeCompare(b[0])),daily=new Map();let f=0,c=0;
+  for(const [d,v] of events){f+=Math.max(0,-v);c+=Math.max(0,v);daily.set(d,[d,f,c]);}
+  const g=all?chosen.reduce((a,o)=>{const [f,c]=sums(o);return a+(gain(f,c)||0)},0):gain(f,c);
+  $('bdg-op-fund').textContent=!all&&f===0?'Sin dato':m(f);$('bdg-op-paid').textContent=m(c);$('bdg-op-gain').textContent=m(g);
+  $('bdg-op-warning').textContent=all?'Totales de movimientos documentados, no saldo vigente ni intereses certificados. Los cobros sin desembolso conocido no se consideran ganancia.':f===0?'Falta el desembolso inicial: no se puede calcular ganancia.':c>=f?'Los cobros registrados cubren el capital conocido. No confirma liquidación contractual.':'Recuperación completa no demostrada. No se puede separar capital de intereses ni afirmar el saldo pendiente exacto.';
+  chart($('bdg-op-svg'),[...daily.values()],['#777','#287453'],m,['Financiado','Cobrado'],false);
+  if(all)table($('bdg-op-head'),$('bdg-op-rows'),['Operación','Primer movimiento','Financiado','Cobrado','Excedente documentado','Estado'],ops.map(o=>{const [f,c]=sums(o);return [o.name,dt(o.events[0][0]),f?m(f):'Sin dato',m(c),m(gain(f,c)),!f?'Sin desembolso':c>=f?'Capital recuperado':'Recuperación no demostrada']}),true);
+  else table($('bdg-op-head'),$('bdg-op-rows'),['Fecha','Movimiento','Monto'],events.map(([d,v])=>[dt(d),v<0?'Financiamiento':'Cobro',m(Math.abs(v))]),false);
+ }
+ function openOps(){ $('bdg-cu-operations').hidden=false;$('bdg-cu-certified').hidden=true;$('bdg-cu-estimated').hidden=true;for(const id of ['bdg-cu-operations-tab','bdg-cu-certified-tab','bdg-cu-estimated-tab'])$(id).setAttribute('aria-pressed',String(id==='bdg-cu-operations-tab'));drawOps();}
+ $('bdg-cu-operations-tab').onclick=openOps;select.onchange=drawOps;$('bdg-op-all').onclick=()=>{select.value='all';drawOps();};
+ function openInvoices(){ $('bdg-view-invoice').click();openOps();$('bdg-history-title').scrollIntoView({block:'start',behavior:'smooth'});}
+ // Delegation survives every automatic refresh of the upper distribution chart.
+ $('chart-wrap').addEventListener('click',e=>{const el=e.target.closest('.slice');if(el&&/^Facturas\s*·/i.test(el.dataset.label||''))openInvoices();});
+ $('chart-wrap').addEventListener('keydown',e=>{const el=e.target.closest('.slice');if(el&&['Enter',' '].includes(e.key)&&/^Facturas\s*·/i.test(el.dataset.label||''))openInvoices();});
+ const upper=document.querySelector('.portfolio tbody');
+ upper.addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr&&tr.cells[0].textContent.trim()==='Facturas')openInvoices();});
+ function drawCombined(){const r=combined.at(-1);$('bdg-combined-return').textContent=p(r[1]);$('bdg-combined-spy').textContent=p(r[2]);$('bdg-combined-delta').textContent=(r[1]-r[2]>0?'+':'')+pct.format(r[1]-r[2])+' pp';$('bdg-combined-date').textContent='Corte común: 31/12/2025 · estimación parcial, no rendimiento del patrimonio total.';chart($('bdg-combined-svg'),combined,['#171717','#2563a6'],p,['Acciones + facturas','SPY CLP'],true);const body=$('bdg-combined-rows');body.replaceChildren();combined.forEach(r=>{const tr=document.createElement('tr');[dt(r[0]),m(r[3]),m(r[4]),p(r[1]),p(r[2])].forEach((v,i)=>{const td=document.createElement('td');td.dataset.label=['Corte','Acciones CLP','Facturas a costo neto estimado','Rentabilidad combinada','SPY CLP'][i];td.textContent=v;tr.append(td)});body.append(tr);});}
+ $('bdg-view-combined').onclick=()=>{$('bdg-equity-panel').hidden=true;$('bdg-invoice-panel').hidden=true;$('bdg-combined-panel').hidden=false;for(const id of ['bdg-view-equity','bdg-view-invoice','bdg-view-combined'])$(id).setAttribute('aria-pressed',String(id==='bdg-view-combined'));drawCombined();};
+ drawOps();drawCombined();
 })();
 </script>
 </section>
@@ -611,7 +676,7 @@ function render({data,total}){
   }
   angle+=delta;
   const row=document.createElement('tr'),name=document.createElement('td'),swatch=document.createElement('span');
-  swatch.className='swatch';swatch.style.background=p.color;name.append(swatch);const mark=makeCompanyMark(p.k);if(mark)name.append(mark);name.append(document.createTextNode(p.name));
+  swatch.className='swatch';swatch.style.background=p.color;name.append(swatch);const mark=makeCompanyMark(p.k);if(mark)name.append(mark);if(p.k==="FACTURAS"){const link=document.createElement("button");link.type="button";link.className="invoice-jump";link.title="Ver detalle de facturas";link.textContent=p.name;name.append(link);}else name.append(document.createTextNode(p.name));
   if(p.shares!==null){const ticker=document.createElement('small');ticker.textContent=p.k;name.append(ticker);}
   const qty=document.createElement('td'),weight=document.createElement('td');if(p.shares!==null){qty.textContent=number.format(p.shares);}else if(p.amount!==null){qty.textContent=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(p.amount);}else if(p.k==='EFECTIVO'||p.k==='FACTURAS'){qty.textContent=p.k==='EFECTIVO'?'$24.192.000':'$20.119.191';const note=document.createElement('small');note.textContent='Dato de respaldo · 9 dic. 2026';qty.append(note);}else{qty.textContent='—';}weight.textContent=percent.format(p.weight)+'%';row.append(name,qty,weight);rows.append(row);
  }
