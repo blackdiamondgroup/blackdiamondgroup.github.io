@@ -61,125 +61,99 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <tr><td><span class="swatch" style="background:#c79776"></span>Uber Technologies<small>UBER</small></td><td>4,13146383</td><td>0,34%</td></tr>
 <tr><td><span class="swatch" style="background:#78938b"></span>The Ensign Group<small>ENSG</small></td><td>1,12874764</td><td>0,29%</td></tr>
 <tr><td><span class="swatch" style="background:#a7a4c5"></span>Vanguard Total International Stock ETF<small>VXUS</small></td><td>0,663323516</td><td>0,07%</td></tr></tbody><tfoot><tr><td colspan="2">Total</td><td>100%</td></tr></tfoot></table><span id="sync-status" hidden></span></section>
+
 <!-- Independent historical demonstration -->
 <section id="bdg-history" aria-labelledby="bdg-history-title">
 <style>
-#bdg-history{border-top:1px solid var(--line)}
-#bdg-history .hd-note{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
-#bdg-history .hd-demo{display:inline-block;border:1px solid #b5b5b5;padding:4px 8px;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-#bdg-history .hd-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-#bdg-history button,#bdg-history select{font:13px/1.4 Arial,sans-serif;background:#fff;color:#333;border:1px solid #ccc;border-radius:4px;padding:7px 10px;cursor:pointer;max-width:100%}
-#bdg-history button[aria-pressed=true]{background:#263b52;color:#fff;border-color:#263b52}
-#bdg-history button:focus-visible,#bdg-history select:focus-visible,#bdg-history input:focus-visible{outline:2px solid #23446a;outline-offset:2px}
-#bdg-history .hd-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
-#bdg-history .hd-kpis div{border-top:1px solid var(--line);padding:9px 0}
-#bdg-history .hd-kpis strong{display:block;font:normal clamp(15px,3.6vw,26px)/1.3 Georgia,serif;overflow-wrap:anywhere}
-#bdg-history .hd-svg{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
-#bdg-history .hd-legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:10px 0}
-#bdg-history .hd-key{display:inline-block;width:18px;border-top:2px solid #171717;margin-right:5px;vertical-align:middle}
-#bdg-history .hd-cost{border-top:2px dashed #777}
-#bdg-history .hd-exit{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:#a64f46;margin-right:6px}
-#bdg-history input[type=range]{width:100%;accent-color:#263b52}
-#bdg-history .hd-scroll{overflow-x:auto;margin:12px 0}
-#bdg-history .hd-scroll table{min-width:630px}
-#bdg-history .hd-scroll button{background:none;border:0;padding:0;color:#23446a;text-decoration:underline}
-#bdg-history .hd-pos{color:#287453}#bdg-history .hd-neg{color:#a4463e}
-#bdg-history .hd-detail{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
-#bdg-history .hd-detail h3{font:normal 19px Georgia,serif;margin:0 0 10px}
-#bdg-history .hd-detail dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font:13px/1.5 Arial,sans-serif}
-#bdg-history .hd-detail dt{color:var(--muted)}#bdg-history .hd-detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:480px){#bdg-history .hd-kpis{gap:6px}}
+#bdg-history{border-top:1px solid var(--line)}#bdg-history .hd-note{font:12px/1.65 Arial,sans-serif;color:var(--muted)}#bdg-history .hd-tag{display:inline-block;border:1px solid #aaa;padding:4px 8px;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}#bdg-history .hd-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}#bdg-history button,#bdg-history select{font:13px/1.5 Arial,sans-serif;background:#fff;color:#333;border:1px solid #ccc;border-radius:4px;padding:7px 10px;cursor:pointer;max-width:100%}#bdg-history button[aria-pressed=true]{background:#263b52;color:#fff;border-color:#263b52}#bdg-history button:focus-visible,#bdg-history select:focus-visible,#bdg-history input:focus-visible{outline:2px solid #23446a;outline-offset:2px}#bdg-history .hd-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}#bdg-history .hd-kpis div{border-top:1px solid var(--line);padding:9px 0}#bdg-history .hd-kpis strong{display:block;font:normal clamp(15px,3.6vw,23px)/1.3 Georgia,serif;overflow-wrap:anywhere}#bdg-history .hd-svg{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}#bdg-history .hd-legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:8px 0}#bdg-history .hd-key{display:inline-block;width:18px;border-top:2px solid #171717;margin-right:5px;vertical-align:middle}#bdg-history .hd-cost{border-top:2px dashed #777}#bdg-history .hd-exit{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:#a64f46;margin-right:6px}#bdg-history input[type=range]{width:100%;accent-color:#263b52}#bdg-history .hd-scroll{overflow-x:auto;margin:12px 0}#bdg-history .hd-scroll table{min-width:720px}#bdg-history .hd-scroll button{background:none;border:0;padding:0;color:#23446a;text-decoration:underline}#bdg-history .hd-pos{color:#287453}#bdg-history .hd-neg{color:#a4463e}#bdg-history .hd-detail{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}#bdg-history .hd-detail h3{font:normal 19px Georgia,serif;margin:0 0 10px}#bdg-history .hd-detail dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font:13px/1.5 Arial,sans-serif}#bdg-history .hd-detail dt{color:var(--muted)}#bdg-history .hd-detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}#bdg-history .hd-missing{background:#f6f6f6;padding:9px 12px;border-left:2px solid #777}#bdg-history .hd-kpis small{display:block;font:11px/1.4 Arial,sans-serif;color:var(--muted)}@media(max-width:480px){#bdg-history .hd-kpis{gap:6px}}
 </style>
 <h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
-<span class="hd-demo">Prototipo · datos ficticios</span>
-<p class="hd-note">Demostración con precios y operaciones simulados. No representa el patrimonio ni los resultados reales de Black Diamond Group. Independiente de la cartera actual.</p>
-<div class="hd-controls" role="group" aria-label="Filtrar posiciones"><button type="button" data-h-filter="all" aria-pressed="true">Todas</button><button type="button" data-h-filter="open" aria-pressed="false">Activas</button><button type="button" data-h-filter="closed" aria-pressed="false">Vendidas</button><select id="bdg-h-select" aria-label="Empresa"></select></div>
-<div class="hd-controls" role="group" aria-label="Período"><button type="button" data-h-period="12" aria-pressed="true">Todo</button><button type="button" data-h-period="6" aria-pressed="false">6M</button><button type="button" data-h-period="3" aria-pressed="false">3M</button></div>
-<p class="hd-note" id="bdg-h-date" aria-live="polite"></p>
-<div class="hd-kpis"><div><span class="hd-note">Valor de mercado</span><strong id="bdg-h-value">—</strong></div><div><span class="hd-note">No realizado</span><strong id="bdg-h-unreal">—</strong></div><div><span class="hd-note">Realizado</span><strong id="bdg-h-real">—</strong></div></div>
-<svg id="bdg-h-svg" class="hd-svg" viewBox="0 0 720 350" role="img" aria-label="Evolución simulada del valor y costo de las inversiones"></svg>
-<div class="hd-legend hd-note"><span><i class="hd-key"></i>Valor de mercado</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total</span></div>
-<label for="bdg-h-range" class="hd-note">Explorar fecha (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="11" value="11" step="1">
-<div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th>Empresa</th><th>Acciones</th><th>Costo vigente</th><th>Valor USD</th><th>No realizado</th><th>Realizado</th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
+<span class="hd-tag">Datos documentados · reconstrucción parcial</span>
+<p class="hd-note">Acciones y ETF internacionales en USD. Racional Stocks: julio de 2024 a noviembre de 2026 (operaciones hasta el 4 de diciembre); Fintual: diciembre de 2025 a 9 de diciembre de 2026; Trii: octubre a noviembre de 2026. No incluye todavía efectivo, fondos mutuos, inversiones chilenas ni facturas.</p>
+<div class="hd-controls"><select id="bdg-h-broker" aria-label="Plataforma"><option value="all">Consolidado (corte común)</option><option value="F">Fintual</option><option value="R">Racional Stocks</option><option value="T">Trii</option></select><select id="bdg-h-select" aria-label="Empresa"></select></div>
+<div class="hd-controls" role="group" aria-label="Filtrar posiciones"><button type="button" data-h-filter="all" aria-pressed="true">Todas</button><button type="button" data-h-filter="open" aria-pressed="false">Activas</button><button type="button" data-h-filter="closed" aria-pressed="false">Cerradas / residuales</button></div>
+<div class="hd-controls" role="group" aria-label="Mostrar gráfico"><button type="button" data-h-mode="cost" aria-pressed="true">Costo invertido</button><button type="button" data-h-mode="market" aria-pressed="false">Valor de mercado</button><select id="bdg-h-period" aria-label="Período"><option value="0">Todo el historial</option><option value="12">12 meses</option><option value="6">6 meses</option><option value="3">3 meses</option></select></div>
+<p class="hd-note" id="bdg-h-date" aria-live="polite">Cargando registros históricos…</p>
+<div class="hd-kpis"><div><span class="hd-note">Costo vigente</span><strong id="bdg-h-cost">—</strong></div><div><span class="hd-note">Valor de mercado</span><strong id="bdg-h-value">—</strong><small id="bdg-h-coverage"></small></div><div><span class="hd-note">Resultado no realizado</span><strong id="bdg-h-unreal">—</strong></div><div><span class="hd-note">Resultado realizado</span><strong id="bdg-h-real">—</strong></div><div><span class="hd-note">Dividendos netos registrados</span><strong id="bdg-h-div">—</strong></div><div><span class="hd-note">Resultado total</span><strong id="bdg-h-total">—</strong></div></div>
+<svg id="bdg-h-svg" class="hd-svg" viewBox="0 0 720 350" role="img" aria-label="Evolución histórica documentada del costo y valor de posiciones"></svg>
+<div class="hd-legend hd-note"><span><i class="hd-key"></i>Valor de mercado completo (puntos disponibles)</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total o residual por bróker</span></div>
+<label for="bdg-h-range" class="hd-note">Explorar corte histórico (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="0" value="0" step="1">
+<p class="hd-note hd-missing" id="bdg-h-warning">Las cotizaciones históricas faltantes no se estiman ni se rellenan con ceros.</p>
+<div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th>Empresa</th><th>Acciones</th><th>Costo USD</th><th>Valor USD</th><th>No realizado</th><th>Realizado</th><th>Dividendos</th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
 <div class="hd-detail" id="bdg-h-detail"></div>
-<p class="hd-note">Ejemplo en USD, con costo promedio ponderado. No incluye dividendos, comisiones, impuestos ni efecto cambiario. Los filtros de activas y vendidas corresponden al último corte simulado.</p>
-<noscript><p class="hd-note">Activa JavaScript para explorar la demostración.</p></noscript>
+<p class="hd-note">Costo promedio ponderado por bróker, no cálculo tributario FIFO. Resultado realizado = ventas menos costo asignado; no realizado = valor menos costo de la posición; dividendos netos por separado. No incluye gastos no incorporados en las operaciones, impuesto personal ni efecto cambiario. Trii PRDO: diferencia de US$0,45 en costo respecto de la cartola al cierre de noviembre, pendiente de conciliación. Los residuos fraccionarios no se consideran ventas del 100%. Las áreas representan cortes, no cotizaciones diarias. La ausencia de un precio no implica pérdida.</p>
+<noscript><p class="hd-note">Activa JavaScript para explorar los registros históricos.</p></noscript>
 <script>
-(function(){
+(async function(){
 const root=document.getElementById('bdg-history'),get=id=>document.getElementById('bdg-h-'+id);
-const dates=['2026-01-31','2026-02-28','2026-03-31','2026-04-30','2026-05-31','2026-06-30','2026-07-31','2026-08-31','2026-09-30','2026-10-31','2026-11-30','2026-12-09'];
-// All prices, quantities, dates and trades are fictional.
-const raw=[
-['BRK.B','Berkshire Hathaway','#263b52',[450,462,448,470,480,465,488,500,492,510,520,530],[[0,5,450],[5,3,465],[9,2,510]]],
-['ADBE','Adobe','#7e9eb1',[270,260,250,240,225,215,230,220,250,238,225,240],[[1,5,260],[4,6,225],[6,4,230]]],
-['UNH','UnitedHealth','#b48a53',[310,300,320,345,335,350,365,380,375,395,400,410],[[0,3,310],[2,4,320],[7,2,380]]],
-['CRM','Salesforce','#577864',[245,240,230,220,210,205,200,190,205,215,220,225],[[2,8,230],[7,4,190]]],
-['GOOGL','Alphabet','#8b9a75',[180,185,195,200,210,225,230,240,250,260,270,280],[[0,4,180],[6,2,230],[9,-1,260]]],
-['SFM','Sprouts Farmers Market','#a66c68',[80,72,75,84,90,88,85,83,87,88,89,90],[[1,12,72],[4,-12,90]]],
-['CROX','Crocs','#7b739c',[105,110,115,113,120,117,115,118,110,140,150,148],[[8,7,110],[10,-7,150]]],
-['VRSN','Verisign','#527e8e',[215,218,225,222,217,220,230,238,242,245,250,255],[[3,4,222],[9,-4,245]]]
-];
-const assets=raw.map(([ticker,name,color,prices,trades])=>{
- let q=0,cost=0,real=0,bought=0,sold=0,soldCost=0,entry=null,exit=null;
- const states=dates.map((date,i)=>{let exited=false;
- for(const [j,delta,p] of trades.filter(t=>t[0]===i)){
- if(delta>0){if(q===0)entry=date;q+=delta;cost+=delta*p;bought+=delta*p;}
- else{const basis=(-delta)*cost/q;cost-=basis;q+=delta;sold+=(-delta)*p;soldCost+=basis;real+=(-delta)*p-basis;if(Math.abs(q)<1e-9){q=0;cost=0;exit=date;exited=true;}}
- }
- return {q,cost,real,bought,sold,soldCost,entry,exit,exited,price:prices[i],value:q*prices[i],unreal:q*prices[i]-cost};
- });return {ticker,name,color,states,open:states[11].q>0};
-});
-const num=new Intl.NumberFormat('es-CL',{maximumFractionDigits:2}),dt=new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-const dateText=d=>dt.format(new Date(d+'T12:00:00Z')),money=v=>'US$ '+num.format(v),signed=v=>(v>0?'+':'')+money(v),rate=(v,b)=>b>0?(v>0?'+':'')+num.format(100*v/b)+'%':'—',tone=v=>v>0?'hd-pos':v<0?'hd-neg':'';
-let filter='all',selected='all',period=12,idx=11;
-const options=()=>assets.filter(a=>filter==='all'||(filter==='open'?a.open:!a.open));
-const visible=()=>options().filter(a=>selected==='all'||a.ticker===selected);
-function syncSelect(){get('select').replaceChildren(new Option('Todas las empresas','all'),...options().map(a=>new Option(a.name+' ('+a.ticker+')',a.ticker)));get('select').value=selected;}
+try{
+const packed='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';
+const bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));
+const raw=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+const names={ADBE:'Adobe',ADP:'Automatic Data Processing','BRK.B':'Berkshire Hathaway',CMCSA:'Comcast',CRM:'Salesforce',CROX:'Crocs',ENSG:'The Ensign Group',FLJP:'Franklin FTSE Japan ETF',GOOGL:'Alphabet',KHC:'Kraft Heinz',META:'Meta Platforms',MSFT:'Microsoft',NICE:'NICE',NVDA:'Nvidia',OXY:'Occidental Petroleum',PRDO:'Perdoceo Education',RDDT:'Reddit',SFM:'Sprouts Farmers Market',SIRI:'Sirius XM',STZ:'Constellation Brands',TSM:'Taiwan Semiconductor',UBER:'Uber',VOO:'Vanguard S&P 500 ETF',VRSN:'Verisign',VTV:'Vanguard Value ETF',VXUS:'Vanguard Total International ETF'};
+const colors=['#263b52','#7e9eb1','#b48a53','#577864','#8b9a75','#a66c68','#7b739c','#527e8e','#d2b37c','#ae8d9e','#626d85','#b9b9ad','#455a47','#879ebf','#c79776','#78938b','#a7a4c5','#745954','#5f8a76','#687e98','#ad925d','#a16c8c','#6d6b9d','#88836a','#426f75','#a0a980'];
+const brokerNames={R:'Racional',F:'Fintual',T:'Trii'};
+const assets=Object.entries(raw).flatMap(([b,rows])=>rows.map(([k,entry,exits,events])=>({b,k,entry,exits:exits?exits.split(','):[],events})));
+const keys=[...new Set(assets.map(a=>a.k))].sort(),color=k=>colors[keys.indexOf(k)%colors.length];
+const num=new Intl.NumberFormat('es-CL',{maximumFractionDigits:2}),qty=new Intl.NumberFormat('es-CL',{maximumFractionDigits:9}),dt=new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const iso=d=>'20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4,6),time=d=>Date.parse(iso(d)+'T12:00:00Z'),dateText=d=>dt.format(new Date(time(d)));
+const money=v=>v==null?'—':'US$ '+num.format(v),signed=v=>v==null?'—':(v>0?'+':'')+money(v),rate=(v,b)=>v!=null&&b>0?(v>0?'+':'')+num.format(100*v/b)+'%':'—',tone=v=>v>0?'hd-pos':v<0?'hd-neg':'';
+const cutoffs={all:'261130',R:'261204',F:'261209',T:'261130'},starts={all:'240731',R:'240731',F:'251231',T:'261031'};
+const monthly=[];for(let y=2024,m=6;y<2027;){const d=new Date(Date.UTC(y,m+1,0));const k=d.toISOString().slice(2,10).replaceAll('-','');if(k>'261130')break;monthly.push(k);m++;if(m===12){m=0;y++;}}
+let broker='all',filter='all',selected='all',mode='cost',period=0,idx=0,dates=[];
+const inScope=()=>assets.filter(a=>broker==='all'||a.b===broker);
+function state(a,d){if(d<a.entry)return {q:0,c:0,r:0,div:0,v:0,buy:0,sold:0,sc:0};const p=a.events.findLast(e=>e[0]<=d);if(!p)return {q:0,c:0,r:0,div:0,v:0,buy:0,sold:0,sc:0};return {q:p[1],c:p[2],r:p[3],div:p[4],v:p[0]===d?p[5]:p[1]===0?0:null,buy:p[6],sold:p[7],sc:p[8]};}
+function combine(k,d){const aa=inScope().filter(a=>a.k===k),ss=aa.map(a=>state(a,d));const sum=f=>ss.reduce((n,s)=>n+s[f],0);const q=sum('q'),c=sum('c'),v=ss.some(s=>s.v===null)?null:sum('v');return {k,q,c,v,r:sum('r'),div:sum('div'),buy:sum('buy'),sold:sum('sold'),sc:sum('sc'),aa};}
+function closed(s){return s.q===0||(s.q<.0001&&s.c<=.02);}
+function options(){return keys.filter(k=>inScope().some(a=>a.k===k&&a.entry<=cutoffs[broker])).filter(k=>{const s=combine(k,cutoffs[broker]);return filter==='all'||(filter==='open'?!closed(s):closed(s));});}
+const visible=()=>options().filter(k=>selected==='all'||selected===k);
+function sync(){if(!options().includes(selected))selected='all';get('select').replaceChildren(new Option('Todas las empresas','all'),...options().map(k=>new Option((names[k]||k)+' ('+k+')',k)));get('select').value=selected;}
+function resetDates(){dates=monthly.filter(d=>d>=starts[broker]&&d<=cutoffs[broker]);if(cutoffs[broker]>dates.at(-1))dates.push(cutoffs[broker]);idx=dates.length-1;}
 function draw(){
- const list=visible(),start=12-period,ns='http://www.w3.org/2000/svg',svg=get('svg'),s=list.map(a=>a.states[idx]);
- const sums=dates.map((_,i)=>list.reduce((n,a)=>n+a.states[i].value,0)),costs=dates.map((_,i)=>list.reduce((n,a)=>n+a.states[i].cost,0));
- const hi=Math.max(1000,...sums.slice(start),...costs.slice(start)),unit=10**Math.floor(Math.log10(hi)),max=Math.ceil(hi/unit*2)*unit/2;
- const x=i=>64+(i-start)*638/(11-start),y=v=>300-v/max*265;
- const node=(tag,attrs,txt)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(txt!=null)el.textContent=txt;svg.append(el);return el;};
- svg.replaceChildren();
- for(let j=0;j<=4;j++){const v=max*j/4;node('line',{x1:64,y1:y(v),x2:702,y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});node('text',{x:56,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#626262','font-family':'Arial'},v>=1000?'$'+num.format(v/1000)+'k':'$'+num.format(v));}
- let base=dates.map(()=>0);const exits=[];
- for(const a of list){
- const upper=base.map((v,i)=>v+a.states[i].value),pts=upper.slice(start).map((v,j)=>x(j+start)+','+y(v)).concat(base.slice(start).map((v,j)=>x(j+start)+','+y(v)).reverse());
- const polygon=node('polygon',{points:pts.join(' '),fill:a.color,'fill-opacity':'.83',stroke:a.color,'stroke-width':'.6'});const title=document.createElementNS(ns,'title');title.textContent=a.name;polygon.append(title);
- for(let i=start;i<12;i++)if(a.states[i].exited)exits.push({a,i,v:base[i]});base=upper;
- }
- const line=(data,color,dash)=>node('polyline',{points:data.slice(start).map((v,j)=>x(j+start)+','+y(v)).join(' '),fill:'none',stroke:color,'stroke-width':2.2,'stroke-linejoin':'round','stroke-dasharray':dash||''});
- line(costs,'#777','6 5');line(sums,'#171717');
- for(const e of exits){node('path',{d:'M'+x(e.i)+' '+(y(e.v)-5)+' l5 5 -5 5 -5 -5 Z',fill:'#a64f46',stroke:'#fff','stroke-width':1});node('text',{x:x(e.i),y:y(e.v)-10,'text-anchor':'middle','font-size':10,fill:'#a64f46','font-family':'Arial'},e.a.ticker);}
- node('line',{x1:x(idx),y1:25,x2:x(idx),y2:300,stroke:'#171717','stroke-dasharray':'3 3',opacity:'.6'});node('circle',{cx:x(idx),cy:y(sums[idx]),r:4.5,fill:'#171717',stroke:'#fff','stroke-width':1.5});
- for(let i=start;i<12;i++)if(period<=6||i===start||i===11||(i-start)%2===0)node('text',{x:x(i),y:325,'text-anchor':'middle','font-size':11,fill:'#626262','font-family':'Arial'},new Intl.DateTimeFormat('es-CL',{month:'short',timeZone:'UTC'}).format(new Date(dates[i]+'T12:00:00Z')));
- get('date').textContent='Corte simulado: '+dateText(dates[idx]);
- const aggregate=key=>s.reduce((n,p)=>n+p[key],0);
- get('value').textContent=money(aggregate('value'));for(const [id,key] of [['unreal','unreal'],['real','real']]){const el=get(id),v=aggregate(key);el.textContent=signed(v);el.className=tone(v);}
- get('range').min=start;get('range').value=idx;get('range').setAttribute('aria-valuetext',dateText(dates[idx]));
- const rows=get('rows');rows.replaceChildren();
- for(const a of [...list].sort((a,b)=>b.states[idx].value-a.states[idx].value)){
- const st=a.states[idx];if(!st.bought)continue;
- const tr=document.createElement('tr'),td=document.createElement('td'),sw=document.createElement('span'),btn=document.createElement('button');sw.className='swatch';sw.style.background=a.color;btn.type='button';btn.textContent=a.ticker;btn.setAttribute('aria-label','Ver '+a.name);btn.onclick=()=>{selected=a.ticker;syncSelect();draw();};td.append(sw,btn);const sub=document.createElement('small');sub.textContent=st.q>0?'Activa':'Cerrada';td.append(sub);tr.append(td);
- for(const [val,cl] of [[String(st.q),''],[money(st.cost),''],[money(st.value),''],[signed(st.unreal)+(st.cost?' ('+rate(st.unreal,st.cost)+')':''),tone(st.unreal)],[signed(st.real)+(st.soldCost?' ('+rate(st.real,st.soldCost)+')':''),tone(st.real)]]){const cell=document.createElement('td');cell.textContent=val;cell.className=cl;tr.append(cell);}rows.append(tr);
- }
- if(!rows.children.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Sin operaciones en este corte.';tr.append(td);rows.append(tr);}
- const detail=get('detail');detail.replaceChildren();
- if(selected==='all'){const p=document.createElement('p');p.className='hd-note';p.textContent='Selecciona una empresa para ver su costo promedio, precio, entradas y salidas, y resultado histórico.';detail.append(p);return;}
- const a=list[0];if(!a)return;const st=a.states[idx],h=document.createElement('h3');h.textContent=a.name+' · '+a.ticker;detail.append(h);const dl=document.createElement('dl');
- for(const [k,v] of [['Estado',st.q>0?'Activa':st.bought?'Cerrada':'Sin posición'],['Entrada del último ciclo',st.entry?dateText(st.entry):'—'],['Última salida total',st.exit?dateText(st.exit):'—'],['Acciones',String(st.q)],['Precio simulado',money(st.price)],['Costo promedio por acción',st.q?money(st.cost/st.q):'—'],['Costo vigente',money(st.cost)],['Valor de mercado',money(st.value)],['Compras acumuladas',money(st.bought)],['Ventas acumuladas',money(st.sold)],['Ganancia no realizada',signed(st.unreal)+' / '+rate(st.unreal,st.cost)],['Ganancia realizada',signed(st.real)+' / '+rate(st.real,st.soldCost)],['Resultado total de compraventa',signed(st.real+st.unreal)]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}detail.append(dl);
+const list=visible(),n=dates.length,start=period?Math.max(0,n-period):0;idx=Math.max(start,Math.min(idx,n-1));const d=dates[idx],rows=list.map(k=>combine(k,d)).filter(s=>s.buy>0);
+const total=f=>rows.reduce((n,s)=>n+s[f],0),known=rows.filter(s=>s.v!==null),missing=rows.filter(s=>s.v===null),part=known.reduce((n,s)=>n+s.v,0),val=missing.length?null:part,cost=total('c'),real=total('r'),div=total('div'),unreal=val===null?null:val-cost;
+get('date').textContent='Corte: '+dateText(d)+' · '+(broker==='all'?'Consolidado':brokerNames[broker]);get('cost').textContent=money(cost);get('value').textContent=money(val);get('coverage').textContent=missing.length?'Parcial conocido: '+money(part):'';
+for(const [id,v] of [['unreal',unreal],['real',real],['div',div],['total',unreal===null?null:real+unreal+div]]){const el=get(id);el.textContent=signed(v);el.className=tone(v);}
+get('warning').textContent=missing.length?missing.length+' posiciones sin cotización al corte: '+missing.map(s=>s.k).join(', ')+'. El valor total y la ganancia no realizada no se calculan hasta completar los precios.':'Valoración disponible para todas las posiciones seleccionadas. Los valores de Fintual anteriores al 9 de diciembre se calculan solo cuando existe precio de la misma fecha en otra cartola.';
+const series=dates.map(date=>list.map(k=>combine(k,date))),cs=series.map(ss=>ss.reduce((a,s)=>a+s.c,0)),vs=series.map(ss=>ss.some(s=>s.v===null)?null:ss.reduce((a,s)=>a+s.v,0));
+const hi=Math.max(100,...cs.slice(start),...vs.slice(start).filter(v=>v!==null)),unit=10**Math.floor(Math.log10(hi)),max=Math.ceil(hi/unit*2)*unit/2;
+const ns='http://www.w3.org/2000/svg',svg=get('svg'),first=time(dates[start]),last=time(dates[n-1]),x=date=>64+(time(date)-first)/Math.max(1,last-first)*638,y=v=>300-v/max*265;
+const node=(tag,attrs,txt)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt!=null)el.textContent=txt;svg.append(el);return el;};svg.replaceChildren();
+for(let j=0;j<=4;j++){const v=max*j/4;node('line',{x1:64,y1:y(v),x2:702,y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});node('text',{x:56,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#626262','font-family':'Arial'},v>=1000?'$'+num.format(v/1000)+'k':'$'+num.format(v));}
+let base=dates.map(()=>0);
+for(let j=0;j<list.length;j++){const k=list[j],vals=series.map(ss=>mode==='cost'?ss[j].c:ss[j].v);
+if(mode==='cost'){const upper=base.map((b,i)=>b+vals[i]);const pts=upper.slice(start).map((v,i)=>x(dates[i+start])+','+y(v)).concat(base.slice(start).map((v,i)=>x(dates[i+start])+','+y(v)).reverse());node('polygon',{points:pts.join(' '),fill:color(k),'fill-opacity':'.82',stroke:color(k),'stroke-width':'.4'});base=upper;}
+else {let run=[];const flush=()=>{if(run.length>1){const pts=run.map(i=>x(dates[i])+','+y(base[i]+vals[i])).concat(run.map(i=>x(dates[i])+','+y(base[i])).reverse());node('polygon',{points:pts.join(' '),fill:color(k),'fill-opacity':'.8'});}else if(run.length===1){const i=run[0];node('line',{x1:x(dates[i]),x2:x(dates[i]),y1:y(base[i]),y2:y(base[i]+vals[i]),stroke:color(k),'stroke-width':7});}run=[];};for(let i=start;i<n;i++){if(vs[i]!==null&&vals[i]!==null)run.push(i);else flush();}flush();base=base.map((v,i)=>v+(vals[i]||0));}}
+function line(values,c,dash,points){let run=[];const flush=()=>{if(run.length>1)node('polyline',{points:run.map(i=>x(dates[i])+','+y(values[i])).join(' '),fill:'none',stroke:c,'stroke-width':2,'stroke-dasharray':dash||''});if(points)for(const i of run)node('circle',{cx:x(dates[i]),cy:y(values[i]),r:2.8,fill:c});run=[];};for(let i=start;i<n;i++){if(values[i]!==null)run.push(i);else flush();}flush();}
+line(cs,'#777','5 4',false);line(vs,'#171717','',true);
+const exitMap=new Map();for(const a of inScope().filter(a=>list.includes(a.k)))for(const e of a.exits)if(e>=dates[start]&&e<=dates[n-1]){const arr=exitMap.get(e)||[];arr.push(a.k);exitMap.set(e,arr);}
+for(const [e,ks] of exitMap){const ex=x(e);const mark=node('path',{d:'M'+ex+' 292 l4 4 -4 4 -4 -4 Z',fill:'#a64f46',stroke:'#fff','stroke-width':'.7'});const title=document.createElementNS(ns,'title');title.textContent=dateText(e)+' · '+[...new Set(ks)].join(', ');mark.append(title);if(selected!=='all')node('text',{x:ex,y:287,'text-anchor':'middle','font-size':9,fill:'#a64f46'},ks[0]);}
+node('line',{x1:x(d),y1:25,x2:x(d),y2:300,stroke:'#171717','stroke-dasharray':'3 3',opacity:'.6'});
+const step=Math.max(1,Math.ceil((n-start)/7));for(let i=start;i<n;i++)if((i-start)%step===0||i===n-1&&n-start>1&&i-(start+Math.floor((i-start)/step)*step)>step/2)node('text',{x:x(dates[i]),y:325,'text-anchor':'middle','font-size':10,fill:'#626262','font-family':'Arial'},dates[i].slice(2,4)+'/'+dates[i].slice(0,2));
+get('range').min=start;get('range').max=n-1;get('range').value=idx;get('range').setAttribute('aria-valuetext',dateText(d));
+const tbody=get('rows');tbody.replaceChildren();
+for(const s of rows.sort((a,b)=>b.c-a.c||b.r-a.r)){
+const tr=document.createElement('tr'),td=document.createElement('td'),sw=document.createElement('span'),btn=document.createElement('button');sw.className='swatch';sw.style.background=color(s.k);btn.type='button';btn.textContent=s.k;btn.setAttribute('aria-label','Ver '+names[s.k]);btn.onclick=()=>{selected=s.k;sync();draw();};td.append(sw,btn);const sub=document.createElement('small');sub.textContent=s.q===0?'Cerrada':closed(s)?'Residual':'Activa';td.append(sub);tr.append(td);
+const u=s.v==null?null:s.v-s.c;for(const [v,cl] of [[qty.format(s.q),''],[money(s.c),''],[money(s.v),''],[signed(u)+(u!==null&&s.c?' ('+rate(u,s.c)+')':''),tone(u)],[signed(s.r)+(s.sc?' ('+rate(s.r,s.sc)+')':''),tone(s.r)],[money(s.div),'']]){const cell=document.createElement('td');cell.textContent=v;cell.className=cl;tr.append(cell);}tbody.append(tr);}
+if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Sin movimientos en este corte.';tr.append(td);tbody.append(tr);}
+const detail=get('detail');detail.replaceChildren();if(selected==='all'){const p=document.createElement('p');p.className='hd-note';p.textContent='Selecciona una empresa para revisar entradas, salidas, costo, ganancias y dividendos por bróker.';detail.append(p);return;}
+const s=combine(selected,d),h=document.createElement('h3');h.textContent=(names[selected]||selected)+' · '+selected;detail.append(h);const dl=document.createElement('dl'),u=s.v===null?null:s.v-s.c;
+const entries=[['Costo promedio por acción',s.q?money(s.c/s.q):'—'],['Precio por acción al corte',s.q&&s.v!==null?money(s.v/s.q):'—'],['Compras acumuladas',money(s.buy)],['Ventas acumuladas',money(s.sold)],['Costo de acciones vendidas',money(s.sc)],['Resultado realizado',signed(s.r)+' / '+rate(s.r,s.sc)],['Resultado no realizado',signed(u)+' / '+rate(u,s.c)],['Dividendos netos registrados',money(s.div)],['Resultado total',signed(u===null?null:u+s.r+s.div)]];
+for(const a of s.aa.filter(a=>a.entry<=d)){entries.push(['Primera compra · '+brokerNames[a.b],dateText(a.entry)]);const ex=a.exits.filter(e=>e<=d);if(ex.length)entries.push(['Salida total o residual · '+brokerNames[a.b],ex.map(dateText).join(' · ')]);}
+for(const [k,v] of entries){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}detail.append(dl);
 }
-root.querySelectorAll('[data-h-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.hFilter;selected='all';root.querySelectorAll('[data-h-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));syncSelect();draw();}));
-root.querySelectorAll('[data-h-period]').forEach(b=>b.addEventListener('click',()=>{period=Number(b.dataset.hPeriod);idx=Math.max(idx,12-period);root.querySelectorAll('[data-h-period]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw();}));
-get('select').addEventListener('change',e=>{selected=e.target.value;draw();});get('range').addEventListener('input',e=>{idx=Number(e.target.value);draw();});
-function seek(e){const b=get('svg').getBoundingClientRect(),pos=(e.clientX-b.left)*720/b.width,next=Math.max(12-period,Math.min(11,Math.round(12-period+(pos-64)/638*(period-1))));if(next!==idx){idx=next;draw();}}
+root.querySelectorAll('[data-h-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.hFilter;selected='all';root.querySelectorAll('[data-h-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));sync();draw();});
+root.querySelectorAll('[data-h-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.hMode;root.querySelectorAll('[data-h-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw();});
+get('broker').onchange=e=>{broker=e.target.value;selected='all';resetDates();sync();draw();};get('select').onchange=e=>{selected=e.target.value;draw();};get('period').onchange=e=>{period=Number(e.target.value);draw();};get('range').oninput=e=>{idx=Number(e.target.value);draw();};
+function seek(e){const b=get('svg').getBoundingClientRect(),start=period?Math.max(0,dates.length-period):0,px=Math.max(0,Math.min(1,((e.clientX-b.left)*720/b.width-64)/638)),t=time(dates[start])+px*(time(dates.at(-1))-time(dates[start]));let j=start;for(let i=start;i<dates.length;i++)if(Math.abs(time(dates[i])-t)<Math.abs(time(dates[j])-t))j=i;if(j!==idx){idx=j;draw();}}
 get('svg').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')seek(e);});get('svg').addEventListener('click',seek);
-syncSelect();draw();
+resetDates();sync();draw();
+}catch(err){get('date').textContent='No se pudo cargar el historial en este navegador.';get('warning').textContent='El gráfico original no se ve afectado.';}
 })();
 </script>
 </section>
 <!-- End independent historical demonstration -->
+
 <footer>Black Diamond Group<br><a href="mailto:blackdiamondgroup123@gmail.com">blackdiamondgroup123@gmail.com</a></footer>
 </main>
 <script>
