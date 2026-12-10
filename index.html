@@ -42,8 +42,8 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <path class="slice" tabindex="0" role="button" aria-label="Constellation Brands · 0,35%" data-label="Constellation Brands · 0,35%" fill="#879ebf" d="M 150 150 L 140.40163 5.31803 A 145 145 0 0 1 143.60632 5.14103 Z"></path>
 <path class="slice" tabindex="0" role="button" aria-label="Uber Technologies · 0,34%" data-label="Uber Technologies · 0,34%" fill="#c79776" d="M 150 150 L 143.60632 5.14103 A 145 145 0 0 1 146.70008 5.03755 Z"></path>
 <path class="slice" tabindex="0" role="button" aria-label="The Ensign Group · 0,29%" data-label="The Ensign Group · 0,29%" fill="#78938b" d="M 150 150 L 146.70008 5.03755 A 145 145 0 0 1 149.34866 5.00146 Z"></path>
-<path class="slice" tabindex="0" role="button" aria-label="Vanguard Total International Stock ETF · 0,07%" data-label="Vanguard Total International Stock ETF · 0,07%" fill="#a7a4c5" d="M 150 150 L 149.34866 5.00146 A 145 145 0 0 1 150.00000 5.00000 Z"></path></svg><div class="chart-tip" id="chart-tip" role="tooltip" hidden></div></div><table><thead><tr><th scope="col">Inversión</th><th scope="col">Acciones / cuotas</th><th scope="col">Peso</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#b8c8d5"></span>Efectivo</td><td>—</td><td>31,58%</td></tr>
-<tr><td><span class="swatch" style="background:#505050"></span>Facturas</td><td>—</td><td>26,26%</td></tr>
+<path class="slice" tabindex="0" role="button" aria-label="Vanguard Total International Stock ETF · 0,07%" data-label="Vanguard Total International Stock ETF · 0,07%" fill="#a7a4c5" d="M 150 150 L 149.34866 5.00146 A 145 145 0 0 1 150.00000 5.00000 Z"></path></svg><div class="chart-tip" id="chart-tip" role="tooltip" hidden></div></div><table><thead><tr><th scope="col">Inversión</th><th scope="col">Acciones / monto (CLP)</th><th scope="col">Peso</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#b8c8d5"></span>Efectivo</td><td>$24.192.000<small>Dato de respaldo · 9 dic. 2026</small></td><td>31,58%</td></tr>
+<tr><td><span class="swatch" style="background:#505050"></span>Facturas</td><td>$20.119.191<small>Dato de respaldo · 9 dic. 2026</small></td><td>26,26%</td></tr>
 <tr><td><span class="swatch" style="background:#263b52"></span>Berkshire Hathaway<small>BRK.B</small></td><td>11,190495415</td><td>8,54%</td></tr>
 <tr><td><span class="swatch" style="background:#7e9eb1"></span>Adobe<small>ADBE</small></td><td>30,3843065</td><td>8,45%</td></tr>
 <tr><td><span class="swatch" style="background:#b48a53"></span>UnitedHealth Group<small>UNH</small></td><td>11,076073402</td><td>5,32%</td></tr>
@@ -98,7 +98,7 @@ function validated(payload){
  const data=payload.inversiones.map(x=>{
    if(!x||typeof x.nombre!=='string'||!x.nombre.trim()||x.nombre.length>150||typeof x.porcentaje!=='number'||!Number.isFinite(x.porcentaje)||x.porcentaje<0||x.porcentaje>100||!(x.acciones===null||(typeof x.acciones==='number'&&Number.isFinite(x.acciones)&&x.acciones>0)))throw Error('Posición inválida');
    const k=x.nombre.trim().toUpperCase();if(seen.has(k))throw Error('Posición duplicada');seen.add(k);
-   return {k,name:Object.hasOwn(names,k)?names[k]:x.nombre.trim(),shares:x.acciones,weight:x.porcentaje,color:colorFor(k)};
+   return {k,name:Object.hasOwn(names,k)?names[k]:x.nombre.trim(),shares:x.acciones,amount:(k==='EFECTIVO'||k==='FACTURAS')&&typeof x.montoCLP==='number'&&Number.isFinite(x.montoCLP)&&x.montoCLP>=0?x.montoCLP:null,weight:x.porcentaje,color:colorFor(k)};
  }).sort((a,b)=>b.weight-a.weight);
  const total=data.reduce((s,p)=>s+p.weight,0);if(Math.abs(total-100)>0.1)throw Error('Porcentajes incompletos');
  return {date,data,total};
@@ -121,7 +121,7 @@ function render({data,total}){
   const row=document.createElement('tr'),name=document.createElement('td'),swatch=document.createElement('span');
   swatch.className='swatch';swatch.style.background=p.color;name.append(swatch,document.createTextNode(p.name));
   if(p.shares!==null){const ticker=document.createElement('small');ticker.textContent=p.k;name.append(ticker);}
-  const qty=document.createElement('td'),weight=document.createElement('td');qty.textContent=p.shares===null?'—':number.format(p.shares);weight.textContent=percent.format(p.weight)+'%';row.append(name,qty,weight);rows.append(row);
+  const qty=document.createElement('td'),weight=document.createElement('td');if(p.shares!==null){qty.textContent=number.format(p.shares);}else if(p.amount!==null){qty.textContent=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(p.amount);}else if(p.k==='EFECTIVO'||p.k==='FACTURAS'){qty.textContent=p.k==='EFECTIVO'?'$24.192.000':'$20.119.191';const note=document.createElement('small');note.textContent='Dato de respaldo · 9 dic. 2026';qty.append(note);}else{qty.textContent='—';}weight.textContent=percent.format(p.weight)+'%';row.append(name,qty,weight);rows.append(row);
  }
  hide();svg.replaceChildren(shapes);tbody.replaceChildren(rows);
 }
