@@ -153,6 +153,30 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <noscript><p class="hd-note">Activa JavaScript para explorar los registros históricos.</p></noscript>
 </div>
 <div id="bdg-invoice-panel" hidden>
+<div class="hd-controls" role="group" aria-label="Fuente de rentabilidad Cumplo">
+<button type="button" id="bdg-cu-certified-tab" aria-pressed="true" aria-controls="bdg-cu-certified">Rentas certificadas 2025</button>
+<button type="button" id="bdg-cu-estimated-tab" aria-pressed="false" aria-controls="bdg-cu-estimated">Reconstrucción de cobros 2025–2026</button>
+</div>
+<div id="bdg-cu-certified">
+<span class="hd-tag">Cumplo · Declaración 2025 · CLP</span>
+<p class="hd-note">Rentas nominales efectivamente recibidas durante el año calendario 2025, según la declaración emitida por Cumplo. Los desembolsos y el capital devuelto no son ganancias.</p>
+<div class="hd-kpis">
+<div><span class="hd-note">Intereses netos informados</span><strong class="hd-pos">$1.259.903</strong></div>
+<div><span class="hd-note">Mayor valor venta tokens</span><strong class="hd-pos">$15.824</strong></div>
+<div><span class="hd-note">Rentas nominales totales</span><strong class="hd-pos">$1.275.727</strong></div>
+<div><span class="hd-note">Monto inversión neto informado</span><strong>$58.566.209</strong></div>
+<div><span class="hd-note">Capital recibido neto</span><strong>$43.247.034</strong></div>
+</div>
+<div class="hd-controls" role="group" aria-label="Gráfico de rentas certificadas"><button type="button" data-cu-cert-mode="accumulated" aria-pressed="true">Rentas acumuladas</button><button type="button" data-cu-cert-mode="monthly" aria-pressed="false">Rentas por mes</button></div>
+<svg id="bdg-cu-cert-svg" class="hd-invoice-chart" viewBox="0 0 720 320" role="img" aria-label="Rentas de Cumplo certificadas por mes en 2025"></svg>
+<div class="hd-legend hd-note"><span><i class="hd-key" style="border-color:#287453"></i>Intereses netos</span><span><i class="hd-key" style="border-color:#2563a6"></i>Intereses + mayor valor tokens</span></div>
+<p class="hd-note" id="bdg-cu-cert-selection" aria-live="polite"></p>
+<div class="hd-scroll hd-invoice-table"><table aria-label="Rentas certificadas Cumplo 2025"><thead><tr><th scope="col">Mes</th><th scope="col">Inversión neta</th><th scope="col">Capital recibido</th><th scope="col">Interés neto</th><th scope="col">Mayor valor tokens</th><th scope="col">Rentas acumuladas</th></tr></thead><tbody><tr><td data-label="Mes">Junio</td><td data-label="Inversión neta">$7.950.378</td><td data-label="Capital recibido">$0</td><td data-label="Interés neto">$0</td><td data-label="Mayor valor tokens">$0</td><td data-label="Rentas acumuladas">$0</td></tr><tr><td data-label="Mes">Julio</td><td data-label="Inversión neta">$12.662.560</td><td data-label="Capital recibido">$3.000.000</td><td data-label="Interés neto">$24.542</td><td data-label="Mayor valor tokens">$0</td><td data-label="Rentas acumuladas">$24.542</td></tr><tr><td data-label="Mes">Agosto</td><td data-label="Inversión neta">$5.178.213</td><td data-label="Capital recibido">$491.423</td><td data-label="Interés neto">$26.202</td><td data-label="Mayor valor tokens">$0</td><td data-label="Rentas acumuladas">$50.744</td></tr><tr><td data-label="Mes">Septiembre</td><td data-label="Inversión neta">$6.085.895</td><td data-label="Capital recibido">$3.253.924</td><td data-label="Interés neto">$85.990</td><td data-label="Mayor valor tokens">$0</td><td data-label="Rentas acumuladas">$136.734</td></tr><tr><td data-label="Mes">Octubre</td><td data-label="Inversión neta">$7.074.715</td><td data-label="Capital recibido">$12.849.653</td><td data-label="Interés neto">$532.317</td><td data-label="Mayor valor tokens">$0</td><td data-label="Rentas acumuladas">$669.051</td></tr><tr><td data-label="Mes">Noviembre</td><td data-label="Inversión neta">$13.715.073</td><td data-label="Capital recibido">$11.558.023</td><td data-label="Interés neto">$226.787</td><td data-label="Mayor valor tokens">$15.824</td><td data-label="Rentas acumuladas">$911.662</td></tr><tr><td data-label="Mes">Diciembre</td><td data-label="Inversión neta">$5.899.375</td><td data-label="Capital recibido">$12.094.011</td><td data-label="Interés neto">$364.065</td><td data-label="Mayor valor tokens">$0</td><td data-label="Rentas acumuladas">$1.275.727</td></tr></tbody><tfoot><tr><td>Total</td><td>$58.566.209</td><td>$43.247.034</td><td>$1.259.903</td><td>$15.824</td><td>$1.275.727</td></tr></tfoot></table></div>
+<p class="hd-note hd-missing">La declaración certifica rentas por mes, no por ID de factura. No contiene datos de 2026. No se suma a la reconstrucción de cobros, porque ambas series pueden incluir los mismos ingresos. No es rentabilidad anualizada ni resultado después del impuesto personal.</p>
+<p class="hd-invoice-note">Fuente: documento «declaracion 2025.pdf», emitido por Cumplo Chile SpA. Solo se publican los totales y valores mensuales; no datos personales ni el documento tributario privado.</p>
+</div>
+<div id="bdg-cu-estimated" hidden>
+<p class="hd-note hd-missing">Serie auxiliar de cobros, no equivalente a los intereses certificados. La declaración de 2025 prevalece para medir las rentas de ese año. El excedente acumulado de esta reconstrucción no debe sumarse al monto certificado ni atribuirse automáticamente a 2026.</p>
 <span class="hd-tag">Cumplo · cobros documentados · CLP</span>
 <p class="hd-note">Excedente acumulado de operaciones en las que los pagos registrados recuperan al menos el capital financiado documentado. No se confunde el capital devuelto ni los depósitos de sueldo con ganancias. El estado formal de liquidación de cada factura no figura en las cartolas.</p>
 <div class="hd-controls" role="group" aria-label="Gráfico de facturas">
@@ -175,6 +199,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <p class="hd-note hd-missing" id="bdg-cu-warning"></p>
 <div class="hd-scroll hd-invoice-table"><table aria-label="Excedente mensual documentado de facturas"><thead><tr><th scope="col">Período</th><th scope="col">Excedente del mes</th><th scope="col">Excedente acumulado</th><th scope="col">Operaciones recuperadas acumuladas</th></tr></thead><tbody id="bdg-cu-rows"></tbody></table></div>
 <p class="hd-invoice-note">Fuentes: 20 cartolas Cumplo (enero de 2025 a octubre de 2026, excepto junio y julio de 2026) y CSV de movimientos hasta el 1 de diciembre de 2026. Se deduplicaron los movimientos de septiembre/octubre por operación, importe y naturaleza, prefiriendo la fecha de cartola. Se excluyeron los cobros sin financiamiento inicial identificado y las operaciones cuyos cobros conocidos todavía no recuperan todo el capital documentado. Al último corte: 31 de 45 operaciones con capital documentado recuperado, 12 sin recuperación completa demostrada y 2 sin desembolso inicial disponible. Los meses de junio y julio de 2026 no se interpolan; los acumulados posteriores son parciales según los documentos disponibles. No es una certificación de intereses, cierre contractual, rentabilidad anualizada ni rendimiento del patrimonio total. No incluye impuestos ni cargos fuera de los movimientos documentados. Solo se publican agregados; no los identificadores de las facturas ni sus documentos privados.</p>
+</div>
 </div>
 <script>
 (async function(){
@@ -487,7 +512,33 @@ resetDates();sync();draw();
  $('svg').addEventListener('click',e=>{const b=$('svg').getBoundingClientRect(),p=Math.max(0,Math.min(1,((e.clientX-b.left)*720/b.width-74)/628)),start=period?Math.max(0,data.length-period):0,a=+date(data[start][0]),z=+date(data.at(-1)[0]),t=a+p*(z-a);let nearest=start;for(let i=start;i<data.length;i++)if(Math.abs(+date(data[i][0])-t)<Math.abs(+date(data[nearest][0])-t))nearest=i;idx=nearest;draw();});
  draw();
 })();
-</script></section>
+</script>
+<script>
+(function(){
+ const a=document.getElementById('bdg-cu-certified'),b=document.getElementById('bdg-cu-estimated'),ta=document.getElementById('bdg-cu-certified-tab'),tb=document.getElementById('bdg-cu-estimated-tab');
+ const svg=document.getElementById('bdg-cu-cert-svg'),info=document.getElementById('bdg-cu-cert-selection');
+ const rows=[[6,7950378,0,0,0],[7,12662560,3000000,24542,0],[8,5178213,491423,26202,0],[9,6085895,3253924,85990,0],[10,7074715,12849653,532317,0],[11,13715073,11558023,226787,15824],[12,5899375,12094011,364065,0]],months=["Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+ const money=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+ const fmt=v=>money.format(v),ns='http://www.w3.org/2000/svg';
+ let mode='accumulated',idx=rows.length-1;
+ function switchTab(cert){a.hidden=!cert;b.hidden=cert;ta.setAttribute('aria-pressed',String(cert));tb.setAttribute('aria-pressed',String(!cert));}
+ ta.onclick=()=>switchTab(true);tb.onclick=()=>switchTab(false);
+ a.querySelectorAll('[data-cu-cert-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.cuCertMode;a.querySelectorAll('[data-cu-cert-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw();}));
+ function draw(){
+  let interest=0,total=0;const vals=rows.map(r=>{interest+=r[3];total+=r[3]+r[4];return mode==='accumulated'?[interest,total]:[r[3],r[3]+r[4]];});
+  const max=Math.ceil(Math.max(...vals.map(v=>v[1]))/400000)*400000||400000,x=i=>78+i*610/6,y=v=>266-v/max*232;
+  svg.replaceChildren();
+  function n(tag,attrs,txt){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!=null)el.textContent=txt;svg.append(el);return el;}
+  for(let i=0;i<=4;i++){const v=max*i/4;n('line',{x1:78,x2:688,y1:y(v),y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});n('text',{x:70,y:y(v)+4,'text-anchor':'end','font-size':10,fill:'#626262'},fmt(v));}
+  for(const [j,color,dash] of [[1,'#2563a6','6 4'],[0,'#287453','']]){n('polyline',{points:vals.map((v,i)=>x(i)+','+y(v[j])).join(' '),fill:'none',stroke:color,'stroke-width':2.4,'stroke-dasharray':dash});vals.forEach((v,i)=>{const dot=n('circle',{cx:x(i),cy:y(v[j]),r:idx===i?4:2.8,fill:color});const t=document.createElementNS(ns,'title');t.textContent=months[i]+': '+fmt(v[j]);dot.append(t);});}
+  months.forEach((m,i)=>n('text',{x:x(i),y:291,'text-anchor':'middle','font-size':11,fill:'#626262'},m.slice(0,3)+'.'));
+  n('line',{x1:x(idx),x2:x(idx),y1:34,y2:266,stroke:'#333','stroke-dasharray':'3 3',opacity:.45});
+  info.textContent=months[idx]+' 2025 · '+(mode==='accumulated'?'Acumulado: ':'Mes: ')+'intereses '+fmt(vals[idx][0])+' · total '+fmt(vals[idx][1]);
+ }
+ svg.addEventListener('click',e=>{const rect=svg.getBoundingClientRect();idx=Math.max(0,Math.min(6,Math.round(((e.clientX-rect.left)*720/rect.width-78)/610*6)));draw();});draw();
+})();
+</script>
+</section>
 <!-- End independent historical demonstration -->
 
 <footer>Black Diamond Group<br><a href="mailto:blackdiamondgroup123@gmail.com">blackdiamondgroup123@gmail.com</a></footer>
