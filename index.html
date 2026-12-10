@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <h2 id="bdg-history-title">Evolución histórica de inversiones</h2>
 <div class="hd-asset-tabs" role="group" aria-label="Tipo de inversión">
 <button type="button" id="bdg-view-equity" aria-pressed="true" aria-controls="bdg-equity-panel">Acciones y ETF · USD</button>
-<button type="button" id="bdg-view-invoice" aria-pressed="false" aria-controls="bdg-invoice-panel">Facturas Cumplo · CLP</button><button type="button" id="bdg-view-combined" aria-pressed="false" aria-controls="bdg-combined-panel">Acciones + facturas vs. S&P 500 · CLP</button>
+<button type="button" id="bdg-view-invoice" aria-pressed="false" aria-controls="bdg-invoice-panel">Facturas Cumplo · CLP</button><button type="button" id="bdg-view-combined" aria-pressed="false" aria-controls="bdg-combined-panel">Portafolio total vs. S&P 500 · pendiente</button>
 </div>
 <div id="bdg-equity-panel">
 <span class="hd-tag">Datos documentados · reconstrucción parcial</span>
@@ -159,12 +159,12 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <button type="button" id="bdg-cu-estimated-tab" aria-pressed="false" aria-controls="bdg-cu-estimated">Reconstrucción de cobros 2025–2026</button>
 </div>
 <div id="bdg-cu-operations">
-<p class="hd-note">Selecciona una operación para ver exclusivamente su financiamiento y sus cobros, con fechas reales de los documentos. Los nombres de las operaciones son correlativos anónimos (no son IDs de Cumplo). Los pagos incluyen capital e intereses; la diferencia solo es un excedente documentado cuando los cobros cubren el desembolso.</p>
-<div class="hd-controls"><select id="bdg-op-select" aria-label="Seleccionar operación Cumplo"><option value="all">Todas las operaciones</option></select><button type="button" id="bdg-op-all">Ver todas</button></div>
-<div class="hd-kpis"><div><span class="hd-note">Financiamiento documentado</span><strong id="bdg-op-fund">—</strong></div><div><span class="hd-note">Cobros documentados</span><strong id="bdg-op-paid">—</strong></div><div><span class="hd-note">Excedente recuperado documentado</span><strong id="bdg-op-gain">—</strong></div></div>
+<p class="hd-note">Selecciona una operación para ver exclusivamente su financiamiento y sus cobros, con fechas reales de los documentos. Los nombres de las operaciones son correlativos anónimos (no son IDs de Cumplo). Los pagos incluyen capital e intereses. Cuando los cobros cubren todo el desembolso conocido, se calcula la ganancia, el porcentaje de retorno y la tasa anual efectiva usando cada fecha de pago (TIR con fechas / XIRR). No se asigna una tasa a las operaciones sin recuperación completa demostrada.</p>
+<div class="hd-controls"><select id="bdg-op-select" aria-label="Seleccionar operación Cumplo"><option value="all">Todas las operaciones</option></select><button type="button" id="bdg-op-all">Ver todas</button><select id="bdg-op-filter" aria-label="Estado de operación"><option value="all">Todas</option><option value="recovered">Capital recuperado</option><option value="incomplete">Datos o recuperación incompletos</option></select></div>
+<div class="hd-kpis"><div><span class="hd-note">Financiamiento documentado</span><strong id="bdg-op-fund">—</strong></div><div><span class="hd-note">Cobros documentados</span><strong id="bdg-op-paid">—</strong></div><div><span class="hd-note">Excedente recuperado documentado</span><strong id="bdg-op-gain">—</strong></div><div><span class="hd-note" id="bdg-op-rate-label">Retorno de la operación</span><strong id="bdg-op-rate">—</strong></div><div><span class="hd-note" id="bdg-op-annual-label">Tasa anual efectiva</span><strong id="bdg-op-annual">—</strong></div><div><span class="hd-note" id="bdg-op-days-label">Días hasta último cobro</span><strong id="bdg-op-days">—</strong></div></div>
 <svg id="bdg-op-svg" class="hd-invoice-chart" viewBox="0 0 720 320" role="img" aria-label="Financiamientos y pagos acumulados de facturas"></svg>
 <div class="hd-legend hd-note"><span><i class="hd-key" style="border-color:#777"></i>Capital financiado acumulado</span><span><i class="hd-key" style="border-color:#287453"></i>Cobros acumulados (capital + intereses)</span></div>
-<p id="bdg-op-warning" class="hd-note hd-missing"></p>
+<p id="bdg-op-warning" class="hd-note hd-missing"></p><p class="hd-note">Tasa anual efectiva = XIRR de los flujos fechados (base 365 días). En una operación de un solo pago equivale a (cobro / inversión) elevado a 365 / días, menos 1. Los pagos intermedios cuentan en su fecha real. La mediana de operaciones no es la rentabilidad de todo Cumplo; no considera pérdidas pendientes ni capital ocioso. Las tasas son nominales, después de los cargos ya incluidos en los flujos documentados y antes del impuesto personal.</p>
 <div class="hd-scroll"><table aria-label="Operaciones Cumplo"><thead id="bdg-op-head"></thead><tbody id="bdg-op-rows"></tbody></table></div>
 <p class="hd-note">Cobertura: enero 2025 a 1 diciembre 2026; faltan junio y julio 2026. Las operaciones pueden haber comenzado o terminado fuera de las fechas documentadas. No se publica el ID de oportunidad, RUT ni documentos privados.</p>
 </div>
@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 </div>
 </div>
 <div id="bdg-combined-panel" hidden>
-<span class="hd-tag">Comparación conjunta parcial · CLP</span>
+<span class="hd-tag">Comparación total pendiente · CLP</span><p class="hd-note hd-missing"><strong>La estimación conjunta anterior se retiró de la vista principal.</strong> No es una rentabilidad anual de Cumplo ni una medición completa de tu patrimonio. Para calcular una TWR total frente a SPY necesitamos saldos históricos de efectivo y facturas, capital/intereses de cada pago, aportes y retiros externos y valorizaciones simultáneas. Por ahora están disponibles la rentabilidad por operación de Cumplo y la comparación de acciones internacionales frente a SPY, por separado.</p><details><summary>Ver estimación anterior (solo ilustrativa, no usar como rentabilidad real)</summary>
 <h3>Acciones internacionales + facturas Cumplo vs. S&P 500</h3>
 <p class="hd-note">Estimación mensual desde el 31 de mayo hasta el 31 de diciembre de 2025 (base 0%). La cartera combinada y SPY se miden en CLP; se excluyen los aportes como ganancia. Se usan los mismos cierres mensuales para ambas curvas.</p>
 <div class="hd-kpis"><div><span class="hd-note">Acciones + facturas</span><strong id="bdg-combined-return">—</strong></div><div><span class="hd-note">SPY con dividendos · CLP</span><strong id="bdg-combined-spy">—</strong></div><div><span class="hd-note">Diferencia (pp)</span><strong id="bdg-combined-delta">—</strong></div></div>
@@ -223,6 +223,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <div class="hd-scroll"><table aria-label="Comparación conjunta 2025"><thead><tr><th scope="col">Corte</th><th scope="col">Acciones CLP</th><th scope="col">Facturas a costo neto estimado</th><th scope="col">Rentabilidad combinada</th><th scope="col">SPY CLP</th></tr></thead><tbody id="bdg-combined-rows"></tbody></table></div>
 <p class="hd-note hd-missing"><strong>No representa todo el patrimonio ni la rentabilidad actual.</strong> Excluye efectivo, fondos mutuos y acciones chilenas. No se extiende a 2026: faltan el desglose capital/interés y las cartolas de junio/julio. La TWR del patrimonio total requiere balances históricos y aportes/retiros externos reconciliados. No se extrapolan datos faltantes.</p>
 <p class="hd-note">Método: Modified Dietz mensual encadenado, flujos a mitad de mes. Se supone que inversión neta y capital recibido de la declaración Cumplo corresponden a flujos del mes, con saldo inicial cero de facturas al 31 de mayo de 2025. Saldo de facturas estimado al costo neto (inversiones menos capital recibido), sin valoración de riesgo de crédito ni intereses devengados. Intereses y mayor valor tokens se cuentan como rentas distribuidas. Acciones: valorizaciones mensuales y movimientos documentados de la cartera existente; flujos USD convertidos con el dólar observado promedio mensual; saldos y SPY al último dólar observado de cada mes. No es una TWR diaria auditada. Fuentes: declaración Cumplo 2025; <a href="https://www.sii.cl/valores_y_fechas/dolar/dolar2025.htm" target="_blank" rel="noopener noreferrer">SII / Banco Central, dólar observado 2025</a>; <a href="https://www.digrin.com/stocks/detail/SPY/price" target="_blank" rel="noopener noreferrer">Digrin, SPY ajustado</a>.</p>
+</details>
 </div>
 <script>
 (async function(){
@@ -574,24 +575,64 @@ resetDates();sync();draw();
  function table(head,body,labels,rows,buttons){head.replaceChildren();body.replaceChildren();const h=document.createElement('tr');labels.forEach(t=>{const th=document.createElement('th');th.scope='col';th.textContent=t;h.append(th)});head.append(h);
  rows.forEach((r,i)=>{const tr=document.createElement('tr');r.forEach((v,j)=>{const td=document.createElement('td');td.dataset.label=labels[j];if(j===0&&buttons){const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{select.value=String(i);drawOps();$('bdg-op-select').scrollIntoView({block:'center',behavior:'smooth'});};td.append(b);}else td.textContent=v;tr.append(td);});body.append(tr);});}
  function chart(svg,rows,cols,fmt,labels,zero){
-  svg.replaceChildren();const yvals=rows.flatMap(r=>r.slice(1,3)).filter(Number.isFinite),lo=Math.min(0,...yvals),hi=Math.max(1,...yvals),step=zero?Math.max(1,Math.ceil((hi-lo)/4)):Math.max(1000,Math.ceil((hi-lo)/4000)*1000),min=Math.floor(lo/step)*step,max=Math.max(min+step,Math.ceil(hi/step)*step),x=i=>84+i*608/Math.max(1,rows.length-1),y=v=>266-(v-min)/(max-min)*232;
+  svg.replaceChildren();const yvals=rows.flatMap(r=>r.slice(1,3)).filter(Number.isFinite),lo=Math.min(0,...yvals),hi=Math.max(1,...yvals),step=zero?Math.max(1,Math.ceil((hi-lo)/4)):Math.max(1000,Math.ceil((hi-lo)/4000)*1000),min=Math.floor(lo/step)*step,max=Math.max(min+step,Math.ceil(hi/step)*step),x=i=>84+(stamp(rows[i][0])-stamp(rows[0][0]))*608/Math.max(1,stamp(rows.at(-1)[0])-stamp(rows[0][0])),y=v=>266-(v-min)/(max-min)*232;
   function n(tag,attrs,txt){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(txt!=null)el.textContent=txt;svg.append(el);return el;}
   for(let v=min;v<=max;v+=step){n('line',{x1:84,x2:692,y1:y(v),y2:y(v),stroke:'#dedede','stroke-dasharray':'3 4'});n('text',{x:78,y:y(v)+4,'text-anchor':'end','font-size':10,fill:'#626262'},fmt(v));}
   for(let j=1;j<=2;j++){if(rows.length>1)n('polyline',{points:rows.map((r,i)=>x(i)+','+y(r[j])).join(' '),fill:'none',stroke:cols[j-1],'stroke-width':2.4,'stroke-dasharray':j===2&&zero?'6 4':'none'});rows.forEach((r,i)=>{const dot=n('circle',{cx:x(i),cy:y(r[j]),r:2.8,fill:cols[j-1]});const t=document.createElementNS(ns,'title');t.textContent=dt(r[0])+' · '+labels[j-1]+': '+fmt(r[j]);dot.append(t);});}
   const stride=Math.max(1,Math.ceil(rows.length/7));rows.forEach((r,i)=>{if(i%stride===0||i===rows.length-1)n('text',{x:x(i),y:291,'text-anchor':'middle','font-size':10,fill:'#626262'},r[0].slice(2,4)+'/'+r[0].slice(0,2));});
  }
+ function stamp(d){return Date.UTC(2000+Number(d.slice(0,2)),Number(d.slice(2,4))-1,Number(d.slice(4,6)))}
+ function invoiceMetrics(o){
+  const ev=o.events.slice().sort((a,b)=>a[0].localeCompare(b[0])),[fund,paid]=sums(o),first=ev.find(r=>r[1]<0)?.[0]||null,last=ev.filter(r=>r[1]>0).at(-1)?.[0]||null;
+  const days=first&&last&&last>=first?(stamp(last)-stamp(first))/86400000:null,excess=gain(fund,paid);
+  const gap=!!(first&&first<'260801'&&last&&last>='260601');
+  let annual=null;
+  // A single sign change in dated net flows permits a unique positive XIRR root.
+  const net=new Map();for(const [d,v] of ev)net.set(d,(net.get(d)||0)+v);
+  const cf=[...net].filter(r=>r[1]!==0);
+  const changes=cf.slice(1).reduce((n,r,i)=>n+(Math.sign(r[1])!==Math.sign(cf[i][1])?1:0),0);
+  if(excess!==null&&days>0&&cf.length>=2&&cf[0][1]<0&&changes===1){
+   const npv=z=>cf.reduce((n,[d,v])=>n+v*Math.exp(-z*(stamp(d)-stamp(first))/31536000000),0);
+   if(excess===0)annual=0;
+   else {let lo=0,hi=1;while(npv(hi)>0&&hi<64)hi*=2;
+    if(npv(hi)<=0){for(let j=0;j<100;j++){const mid=(lo+hi)/2;if(npv(mid)>0)lo=mid;else hi=mid;}annual=Math.expm1((lo+hi)/2)*100;if(!Number.isFinite(annual))annual=null;}
+   }
+  }
+  return {fund,paid,first,last,days,excess,rate:excess!==null?100*excess/fund:null,annual,gap};
+ }
+ const metrics=ops.map(invoiceMetrics);
+ const formatRate=v=>v===null?'—':p(v);
+ const median=xs=>{const a=xs.slice().sort((x,y)=>x-y);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null;};
+ let opSort='first',opDirection=1;
  function drawOps(){
-  const all=select.value==='all',chosen=all?ops:[ops[Number(select.value)]],events=chosen.flatMap(o=>o.events).sort((a,b)=>a[0].localeCompare(b[0])),daily=new Map();let f=0,c=0;
+  const all=select.value==='all',filter=$('bdg-op-filter').value;
+  const indices=all?ops.map((o,i)=>i).filter(i=>filter==='all'||(filter==='recovered'?metrics[i].excess!==null:metrics[i].excess===null)):[Number(select.value)];
+  const chosen=indices.map(i=>ops[i]),events=chosen.flatMap(o=>o.events).sort((a,b)=>a[0].localeCompare(b[0])),daily=new Map();let f=0,c=0;
   for(const [d,v] of events){f+=Math.max(0,-v);c+=Math.max(0,v);daily.set(d,[d,f,c]);}
-  const g=all?chosen.reduce((a,o)=>{const [f,c]=sums(o);return a+(gain(f,c)||0)},0):gain(f,c);
+  const g=all?indices.reduce((a,i)=>a+(metrics[i].excess||0),0):metrics[indices[0]].excess;
+  const eligible=indices.map(i=>metrics[i]).filter(x=>x.annual!==null&&!x.gap);
+  const one=all?null:metrics[indices[0]],recovered=indices.map(i=>metrics[i]).filter(x=>x.excess!==null);
+  const recFund=recovered.reduce((a,x)=>a+x.fund,0);
   $('bdg-op-fund').textContent=!all&&f===0?'Sin dato':m(f);$('bdg-op-paid').textContent=m(c);$('bdg-op-gain').textContent=m(g);
-  $('bdg-op-warning').textContent=all?'Totales de movimientos documentados, no saldo vigente ni intereses certificados. Los cobros sin desembolso conocido no se consideran ganancia.':f===0?'Falta el desembolso inicial: no se puede calcular ganancia.':c>=f?'Los cobros registrados cubren el capital conocido. No confirma liquidación contractual.':'Recuperación completa no demostrada. No se puede separar capital de intereses ni afirmar el saldo pendiente exacto.';
-  chart($('bdg-op-svg'),[...daily.values()],['#777','#287453'],m,['Financiado','Cobrado'],false);
-  if(all)table($('bdg-op-head'),$('bdg-op-rows'),['Operación','Primer movimiento','Financiado','Cobrado','Excedente documentado','Estado'],ops.map(o=>{const [f,c]=sums(o);return [o.name,dt(o.events[0][0]),f?m(f):'Sin dato',m(c),m(gain(f,c)),!f?'Sin desembolso':c>=f?'Capital recuperado':'Recuperación no demostrada']}),true);
-  else table($('bdg-op-head'),$('bdg-op-rows'),['Fecha','Movimiento','Monto'],events.map(([d,v])=>[dt(d),v<0?'Financiamiento':'Cobro',m(Math.abs(v))]),false);
+  $('bdg-op-rate-label').textContent=all?'Retorno simple · capital recuperado':'Retorno de la operación';
+  $('bdg-op-annual-label').textContent=all?'Mediana anual efectiva · sin meses faltantes':'Tasa anual efectiva (XIRR)';
+  $('bdg-op-days-label').textContent=all?'Operaciones con XIRR sin brecha':'Días hasta último cobro';
+  $('bdg-op-rate').textContent=formatRate(all?(recFund?100*g/recFund:null):one.rate);
+  $('bdg-op-annual').textContent=formatRate(all?median(eligible.map(x=>x.annual)):one.annual)+(one?.gap&&one.annual!==null?' *':'');
+  $('bdg-op-days').textContent=all?String(eligible.length):one.days===null?'—':String(one.days);
+  $('bdg-op-warning').textContent=all?'Totales documentados. Retorno simple sobre operaciones con capital recuperado; mediana anual de '+eligible.length+' operaciones sin brecha junio/julio 2026, no una rentabilidad agregada de Cumplo. Las operaciones incompletas no se consideran como ganancias ni como pérdidas definitivas.':one.fund===0?'Falta el desembolso inicial: no se puede calcular ganancia.':one.excess!==null?(one.gap?'* La operación cruza junio/julio 2026 sin cartolas: tasa provisional, pueden faltar movimientos. ':'')+'Los cobros conocidos cubren el capital documentado. No confirma liquidación contractual.':'Recuperación completa no demostrada: no se calcula ganancia, retorno porcentual ni tasa anual.';
+  if(daily.size)chart($('bdg-op-svg'),[...daily.values()],['#777','#287453'],m,['Financiado','Cobrado'],false);else $('bdg-op-svg').replaceChildren();
+  if(all){
+   const cols=[['name','Operación'],['first','Fecha inversión'],['last','Último pago'],['fund','Invertido CLP'],['paid','Recibido CLP'],['excess','Ganancia CLP'],['rate','Retorno %'],['days','Días'],['annual','Anualizado XIRR'],['status','Estado']];
+   function value(i,key){const x=metrics[i];if(key==='name')return i;if(key==='status')return x.fund===0?2:x.excess===null?1:0;return x[key];}
+   indices.sort((i,j)=>{const a=value(i,opSort),b=value(j,opSort);if(a===null||b===null)return a===b?i-j:a===null?1:-1;return (typeof a==='string'?a.localeCompare(b):a-b)*opDirection||i-j;});
+   const head=$('bdg-op-head'),body=$('bdg-op-rows');head.replaceChildren();body.replaceChildren();
+   const hr=document.createElement('tr');for(const [k,label] of cols){const th=document.createElement('th'),btn=document.createElement('button');th.scope='col';th.setAttribute('aria-sort',k===opSort?(opDirection===1?'ascending':'descending'):'none');btn.className='hd-sort';btn.type='button';btn.textContent=label+' '+(k===opSort?(opDirection===1?'↑':'↓'):'↕');btn.onclick=()=>{if(k===opSort)opDirection*=-1;else{opSort=k;opDirection=['name','first','last','status'].includes(k)?1:-1;}drawOps();};th.append(btn);hr.append(th);}head.append(hr);
+   for(const i of indices){const o=ops[i],x=metrics[i],tr=document.createElement('tr'),vals=[o.name,x.first?dt(x.first):'Sin dato',x.last?dt(x.last):'—',x.fund?m(x.fund):'Sin dato',m(x.paid),m(x.excess),formatRate(x.rate),x.days===null?'—':String(x.days),formatRate(x.annual)+(x.annual!==null&&x.gap?' *':''),!x.fund?'Sin desembolso':x.excess!==null?(x.gap?'Capital recuperado · brecha documental':'Capital recuperado'):'Recuperación no demostrada'];vals.forEach((v,j)=>{const td=document.createElement('td');td.dataset.label=cols[j][1];if(j===0){const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{select.value=String(i);drawOps();$('bdg-op-select').scrollIntoView({block:'center',behavior:'smooth'});};td.append(b);}else td.textContent=v;tr.append(td);});body.append(tr);}
+  }else table($('bdg-op-head'),$('bdg-op-rows'),['Fecha','Movimiento','Monto'],events.map(([d,v])=>[dt(d),v<0?'Financiamiento':'Cobro',m(Math.abs(v))]),false);
  }
  function openOps(){ $('bdg-cu-operations').hidden=false;$('bdg-cu-certified').hidden=true;$('bdg-cu-estimated').hidden=true;for(const id of ['bdg-cu-operations-tab','bdg-cu-certified-tab','bdg-cu-estimated-tab'])$(id).setAttribute('aria-pressed',String(id==='bdg-cu-operations-tab'));drawOps();}
- $('bdg-cu-operations-tab').onclick=openOps;select.onchange=drawOps;$('bdg-op-all').onclick=()=>{select.value='all';drawOps();};
+ $('bdg-cu-operations-tab').onclick=openOps;select.onchange=drawOps;$('bdg-op-filter').onchange=()=>{select.value='all';drawOps();};$('bdg-op-all').onclick=()=>{select.value='all';$('bdg-op-filter').value='all';drawOps();};
  function openInvoices(){ $('bdg-view-invoice').click();openOps();$('bdg-history-title').scrollIntoView({block:'start',behavior:'smooth'});}
  // Delegation survives every automatic refresh of the upper distribution chart.
  $('chart-wrap').addEventListener('click',e=>{const el=e.target.closest('.slice');if(el&&/^Facturas\s*·/i.test(el.dataset.label||''))openInvoices();});
