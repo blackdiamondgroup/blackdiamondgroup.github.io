@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:v
 <div class="hd-kpis"><div><span class="hd-note">Costo vigente</span><strong id="bdg-h-cost">—</strong></div><div><span class="hd-note">Valor de mercado</span><strong id="bdg-h-value">—</strong><small id="bdg-h-coverage"></small></div><div><span class="hd-note">Resultado no realizado</span><strong id="bdg-h-unreal">—</strong></div><div><span class="hd-note">Resultado realizado</span><strong id="bdg-h-real">—</strong></div><div><span class="hd-note">Dividendos netos registrados</span><strong id="bdg-h-div">—</strong></div><div><span class="hd-note">Resultado total</span><strong id="bdg-h-total">—</strong></div></div>
 <svg id="bdg-h-svg" class="hd-svg" viewBox="0 0 720 350" role="img" aria-label="Evolución histórica documentada del costo y valor de posiciones"></svg>
 <div class="hd-legend hd-note" id="bdg-h-standard-legend"><span><i class="hd-key"></i>Valor de mercado completo (puntos disponibles)</span><span><i class="hd-key hd-cost"></i>Costo vigente</span><span><i class="hd-exit"></i>Salida total consolidada</span></div>
-<div class="hd-legend hd-note" id="bdg-h-benchmark-legend" hidden><span><i class="hd-key"></i>Cartera internacional · rentabilidad estimada</span><span><i class="hd-key" style="border-color:#2563a6;border-top-style:dashed"></i>S&P 500 (SPY, dividendos reinvertidos)</span></div><p id="bdg-h-benchmark-info" class="hd-note" hidden></p><label for="bdg-h-range" class="hd-note">Explorar corte histórico (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="0" value="0" step="1">
+<div class="hd-legend hd-note" id="bdg-h-benchmark-legend" hidden><span><i class="hd-key"></i>Cartera internacional · retorno ajustado por flujos</span><span><i class="hd-key" style="border-color:#2563a6;border-top-style:dashed"></i>S&P 500 (SPY, dividendos reinvertidos)</span></div><p id="bdg-h-benchmark-info" class="hd-note" hidden></p><label for="bdg-h-range" class="hd-note">Explorar corte histórico (o tocar el gráfico)</label><input id="bdg-h-range" type="range" min="0" max="0" value="0" step="1">
 <p class="hd-note hd-missing" id="bdg-h-warning">Las cotizaciones históricas faltantes no se estiman ni se rellenan con ceros.</p>
 <div class="hd-scroll"><table aria-label="Posiciones al corte seleccionado"><thead><tr><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="name" aria-label="Ordenar por Empresa">Empresa<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="q" aria-label="Ordenar por Acciones">Acciones<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="descending"><button type="button" class="hd-sort" data-h-sort="c" aria-label="Ordenar por Costo USD">Costo USD<span class="hd-sort-arrow" aria-hidden="true">↓</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="v" aria-label="Ordenar por Valor USD">Valor USD<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="price" aria-label="Ordenar por Precio / fecha">Precio / fecha<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="unreal" aria-label="Ordenar por No realizado">No realizado<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="r" aria-label="Ordenar por Realizado">Realizado<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" class="hd-sort" data-h-sort="div" aria-label="Ordenar por Dividendos">Dividendos<span class="hd-sort-arrow" aria-hidden="true">↕</span></button></th></tr></thead><tbody id="bdg-h-rows"></tbody></table></div>
 <div class="hd-detail" id="bdg-h-detail"></div>
@@ -273,17 +273,56 @@ function renderPurchases(detail,k,d){
 // Monthly Modified Dietz approximation for the equity-only sleeve:
  // purchases add capital, sales and net dividends remove it; midpoint timing for all net flows.
  // Internal rotations net out. No claim of exact TWR or whole-wealth performance.
-function dietzMonth(a,b){
- if(a.v==null||b.v==null||a.v<=0)return null;
- const cf=(b.buy-a.buy)-(b.sold-a.sold)-(b.div-a.div);
- const denom=a.v+0.5*cf;
- if(denom<=0)return null;
- const r=(b.v-a.v-cf)/denom;
- return Number.isFinite(r)&&r>-1?r:null;
+// Benchmark-only flow ledger. Positive values fund the equity sleeve; negative values
+// are sales proceeds or net dividends removed from the equity sleeve (not salary).
+// Fintual: certified event dates; Racional and Trii: executions and dated statement activity.
+// Trii separately charged fees are expenses, counted as extra capital consumed, not gains.
+const datedSalesR=[["251216","RDDT",50.39],["251219","NVDA",190.92],["251231","TSM",101.93],["260105","VOO",1137.61],["260105","VXUS",50.66],["260126","META",954.8],["260414","VOO",508.42],["260512","BRK.B",776.64],["260512","VTV",506.14],["260513","SFM",1177.2],["260824","STZ",250.03],["261104","CROX",647.07],["261204","CRM",263.78]];
+const datedSalesT=[["261110","PRDO",593],["261111","CROX",366.78],["261124","ADBE",311.94]];
+const datedDivR=[["240912","MSFT",0.3],["240916","GOOGL",0.1],["240926","META",0.01],["241003","NVDA",0.01],["241212","MSFT",0.33],["241216","GOOGL",0.1],["241227","NVDA",0.01],["241227","META",0.01],["250313","MSFT",0.33],["250317","GOOGL",0.1],["250326","META",0.01],["250402","NVDA",0.01],["250612","MSFT",0.93],["250616","GOOGL",0.48],["250626","META",0.01],["250703","NVDA",0.01],["250911","MSFT",0.93],["250915","GOOGL",0.48],["250929","META",0.01],["251002","NVDA",0.01],["251211","MSFT",1.02],["251215","GOOGL",0.48],["251223","META",0.64],["251223","VXUS",0.76],["251224","VOO",2.7],["251226","NVDA",0.01],["260312","MSFT",1.02],["260316","GOOGL",0.48],["260331","VTV",2.24],["260331","VOO",1.27],["260401","ADP",4.49],["260527","VRSN",0.59],["260611","MSFT",1.02],["260615","GOOGL",0.5],["260701","ADP",4.49],["260813","STZ",1.59],["260827","VRSN",0.59],["260910","MSFT",1.02],["260914","GOOGL",0.5],["261001","ADP",4.49],["261124","VRSN",0.59]];
+const datedFeesT=[["261005",0.01],["261006",0.01],["261007",0.01],["261027",0.01],["261028",0.01],["261029",0.01],["261030",0.01],["261102",0.01],["261110",0.03],["261111",0.02],["261112",0.01],["261118",0.01],["261119",0.01],["261120",0.01],["261123",0.01],["261124",0.02]];
+function benchmarkFlows(){
+ const flows=[];
+ for(const a of assets.filter(x=>x.b==='F')){
+  let prev={buy:0,sold:0,div:0};
+  for(const e of a.events){
+   const now={buy:e[6],sold:e[7],div:e[4]};
+   for(const [type,field,sign] of [['buy','buy',1],['sale','sold',-1],['div','div',-1]]){
+    const v=now[field]-prev[field];if(Math.abs(v)>0.000001)flows.push({b:'F',k:a.k,d:e[0],type,amount:sign*v});
+   }
+   prev=now;
+  }
+ }
+ for(const p of purchases.filter(x=>x.b==='R'||x.b==='T'))flows.push({b:p.b,k:p.k,d:p.d,type:'buy',amount:p.amount});
+ for(const [b,items,type] of [['R',datedSalesR,'sale'],['T',datedSalesT,'sale'],['R',datedDivR,'div']]){
+  for(const [d,k,v] of items)flows.push({b,k,d,type,amount:-v});
+ }
+ for(const [d,v] of datedFeesT)flows.push({b:'T',k:'',d,type:'fee',amount:v});
+ return flows;
 }
+const benchmarkFlowLedger=benchmarkFlows();
 function sleeveAt(d){
  const ss=keys.map(k=>combine(k,d));
- return {v:ss.some(s=>s.v===null)?null:ss.reduce((a,s)=>a+s.v,0),buy:ss.reduce((a,s)=>a+s.buy,0),sold:ss.reduce((a,s)=>a+s.sold,0),div:ss.reduce((a,s)=>a+s.div,0)};
+ return {v:ss.some(s=>s.v===null)?null:ss.reduce((a,s)=>a+s.v,0),buy:ss.reduce((a,s)=>a+s.buy,0),sold:ss.reduce((a,s)=>a+s.sold,0),div:ss.reduce((a,s)=>a+s.div,0),d};
+}
+function dietzMonth(a,b){
+ if(a.v==null||b.v==null||a.v<=0||!a.d||!b.d)return null;
+ const days=time(b.d)-time(a.d);if(days<=0)return null;
+ const flows=benchmarkFlowLedger.filter(f=>f.d>a.d&&f.d<=b.d);
+ // Reconcile dated flows with the holdings ledger for each interval. December 2025
+ // Racional VXUS withholding US$0.13 was on a wrapped line in the original statement:
+ // the source ledger used US$0.89 gross; this benchmark uses US$0.76 net.
+ const expected={buy:b.buy-a.buy,sale:-(b.sold-a.sold),div:-(b.div-a.div)+(a.d<'251223'&&b.d>='251223'?.13:0)};
+ let net=0,weighted=0;
+ for(const f of flows){net+=f.amount;weighted+=f.amount*(time(b.d)-time(f.d))/days;}
+ for(const [type,v] of Object.entries(expected)){
+  const known=flows.filter(f=>f.type===type).reduce((n,f)=>n+f.amount,0);
+  // Refuse to display a return if documented flows and holdings records materially disagree.
+  if(Math.abs(v-known)>.05)return null;
+ }
+ const denominator=a.v+weighted;if(denominator<=0)return null;
+ const ret=(b.v-a.v-net)/denominator;
+ return Number.isFinite(ret)&&ret>-1?ret:null;
 }
 function drawBenchmark(start,selectedDate){
  const svg=get('svg'),ns='http://www.w3.org/2000/svg';
@@ -314,8 +353,8 @@ function drawBenchmark(start,selectedDate){
  const i=shown.indexOf(selectedDate),info=get('benchmark-info');
  const signedPct=v=>v===null||!Number.isFinite(v)?'—':(v>0?'+':'')+num.format(v)+'%';
  const p=i>=0?portfolio[i]:null,m=i>=0?market[i]:null;
- const result=p!=null&&m!=null?'Cartera '+signedPct(p)+' · SPY '+signedPct(m)+' · Diferencia '+(p-m>0?'+':'')+num.format(p-m)+' puntos porcentuales. ':'Sin comparación válida para este corte. ';
- info.textContent=result+'Base 0% en el primer cierre del período visible. Cartera completa de acciones y ETF internacionales en USD, independiente de los filtros. Estimación mensual Modified Dietz (flujos a mitad de mes), encadenada; dividendos netos registrados. SPY usa cierres ajustados con reinversión de dividendos antes de impuestos personales. Excluye efectivo, facturas, fondos mutuos y acciones chilenas. Comparación provisional, no TWR exacta. ';
+ const result=p!=null&&m!=null?'Cartera '+signedPct(p)+' · SPY '+signedPct(m)+' · Diferencia '+(p-m>0?'+':'')+num.format(p-m)+' puntos porcentuales. ':'Sin comparación válida para este corte: falta una valoración o no concilian los flujos. ';
+ info.textContent=result+'Base 0% en el primer cierre del período visible. Cartera completa de acciones y ETF internacionales en USD, independiente de los filtros. Modified Dietz mensual encadenado, con flujos ponderados por fecha efectiva (convención de cierre del día); compras y ventas de la cartera de acciones, dividendos netos y comisiones de Trii registradas. No incluye aportes como ganancia. SPY usa cierres ajustados y reinversión de dividendos antes de impuestos personales: referencia exigente, no ajustada a tu retención individual. Excluye efectivo, facturas, fondos mutuos y acciones chilenas. Estimación de TWR de la cartera invertida, no TWR diaria exacta del patrimonio completo. ';
  const a=document.createElement('a');a.href='https://www.digrin.com/stocks/detail/SPY/price';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Fuente histórica SPY';info.append(a);
 }
 function sortValue(s,k){
